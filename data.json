@@ -434,5 +434,44 @@
     ]
    }
   }
+ },
+ "liverpool": {
+  "updated": "21.12.2026, 16:05",
+  "items": [
+   {
+    "date": "21.12.2026",
+    "source": "ESPN",
+    "title": "Керкез отговори на критиците в социалните мрежи",
+    "text": "Защитникът признава, че работи върху играта си в атака.",
+    "url": "https://www.espn.com/soccer/story/_/id/50847466/liverpool-milos-kerkez"
+   },
+   {
+    "date": "20.12.2026",
+    "source": "ESPN",
+    "title": "Слух: Реал Мадрид и Байерн искат Собослай",
+    "text": "Полузащитникът на Ливърпул е на прицел и при двата клуба.",
+    "url": "https://www.espn.com/soccer/story/_/id/50836323/transfer-rumors-news-real-madrid-liverpool-szoboszlai"
+   },
+   {
+    "date": "20.12.2026",
+    "source": "ESPN",
+    "title": "Де Дзерби, треньорът на Тотнъм, недоволен от съдиите след 1:2",
+    "text": "Според него на Тотнъм е отказана чиста дузпа.",
+    "url": "https://www.espn.com/soccer/story/_/id/50829920/tottenham-penalty-liverpool-roberto-de-zerbi"
+   },
+   {
+    "date": "19.12.2026",
+    "source": "ESPN",
+    "title": "Ираола похвали Гакпо след двата гола срещу Тотнъм",
+    "url": "https://www.espn.com/soccer/story/_/id/50830177/cody-gakpo-liverpool-andoni-iraola-spurs"
+   },
+   {
+    "date": "19.12.2026",
+    "source": "ESPN",
+    "title": "Гакпо с два гола: Ливърпул би Тотнъм с 2:1",
+    "text": "Ливърпул остава в битката за титлата.",
+    "url": "https://www.espn.com/soccer/story/_/id/50828949/liverpool-tottenham-premier-league-cody-gakpo"
+   }
+  ]
  }
 }
