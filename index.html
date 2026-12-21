@@ -14,182 +14,175 @@
 <style>
 :root{color-scheme:light dark;
 --sky:light-dark(#e6edf2,#0a141b);--paper:light-dark(#ffffff,#15212a);--ink:light-dark(#0d1418,#f2f6f8);--mute:light-dark(#4a5961,#a9b8c0);
---wine:#5c111c;--wine2:#8a1f2c;--wineInk:light-dark(#7a1724,#ff8f9b);--sig:#ffd200;--board:#000;--lfc:#c8102e;--rule:light-dark(#cfd9df,#2a3a45);
---ok:#0f7a3a;--disp:"Oswald","Arial Narrow",sans-serif}
+--wine:#5c111c;--wine2:#8a1f2c;--wineInk:light-dark(#7a1724,#ff8f9b);--sig:#ffd200;--lfc:#c8102e;--rule:light-dark(#cfd9df,#2a3a45);
+--ok:#0f7a3a;--disp:"Oswald","Arial Narrow",sans-serif;--sh:0 8px 18px -14px rgba(20,10,10,.6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sky);color:var(--ink);font:400 21px/1.4 Rubik,system-ui,Arial,sans-serif;overflow-x:clip}
-main{max-width:720px;margin:0 auto;padding:0 16px 48px}
-h2{font:700 30px/1.1 Rubik,sans-serif;margin:44px 0 14px}
+body{margin:0;background:var(--sky);color:var(--ink);font:400 19px/1.3 Rubik,system-ui,Arial,sans-serif;overflow-x:clip}
 button{font:inherit;cursor:pointer;color:inherit}
-button:focus-visible,a:focus-visible{outline:4px solid var(--sig);outline-offset:3px}
+button:focus-visible,a:focus-visible{outline:4px solid var(--sig);outline-offset:2px}
+h2{font:800 24px/1.1 Rubik,sans-serif;margin:0 0 10px}
+.card{background:var(--paper);border-radius:8px;box-shadow:var(--sh)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-#top{background:radial-gradient(120% 90% at 85% 0%,#a52a37 0%,var(--wine2) 35%,var(--wine) 70%,#3a0910 100%);color:#fff;padding:20px 16px 168px;position:relative;overflow:hidden}
-#top .in{max-width:720px;margin:0 auto;position:relative}
-#hello{font:800 clamp(34px,9vw,52px)/1.02 Rubik,sans-serif;margin:0}
-#sub{font-size:21px;margin-top:10px;opacity:.92}
-#sub b{font:600 30px/1 var(--disp);letter-spacing:.5px;margin-right:6px}
-#top svg{position:absolute;right:-6px;bottom:50px;width:min(74%,420px);height:auto;opacity:.95}
-#top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:var(--sky);clip-path:polygon(0 100%,0 40%,5% 0,10% 40%,15% 0,20% 40%,25% 0,30% 40%,35% 0,40% 40%,45% 0,50% 40%,55% 0,60% 40%,65% 0,70% 40%,75% 0,80% 40%,85% 0,90% 40%,95% 0,100% 40%,100% 100%)}
+#top{background:radial-gradient(120% 140% at 90% 0%,#a52a37 0%,var(--wine2) 40%,var(--wine) 80%);color:#fff;padding:8px 12px 10px}
+#top .in{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:12px}
+#hello{flex:1;font:800 clamp(24px,6.6vw,34px)/1.05 Rubik,sans-serif;margin:0}
+#clk{text-align:right;flex:none}
+#now{display:block;font:700 34px/1 var(--disp)}
+#today{font-size:15px;opacity:.9}
+#top svg{flex:none;width:64px;height:auto}
+@media(max-width:420px){#top svg{display:none}}
 </style>
 <header id="top"><div class="in">
+<svg viewBox="0 0 120 60" aria-hidden="true"><g fill="#fff"><path d="M4 34 H116 L108 50 H12 Z"/><rect x="20" y="22" width="76" height="12" rx="2"/><rect x="38" y="11" width="40" height="12" rx="2"/><rect x="62" y="2" width="7" height="10"/></g><rect x="4" y="40" width="112" height="3" fill="#c8102e"/></svg>
 <h1 id="hello">Здравейте, Алексей!</h1>
-<div id="sub"><b id="now">--:--</b><span id="today"></span></div>
-</div>
-<svg viewBox="0 0 440 120" aria-hidden="true">
-<g fill="#fff"><path d="M40 70 H400 L378 104 H64 Z"/><rect x="86" y="44" width="250" height="26" rx="3"/><rect x="146" y="20" width="132" height="26" rx="3"/><rect x="226" y="0" width="18" height="22"/></g>
-<rect x="226" y="0" width="18" height="6" fill="#c8102e"/>
-<rect x="40" y="82" width="360" height="6" fill="#c8102e"/>
-<g fill="#3a0910"><rect x="100" y="51" width="18" height="11" rx="2"/><rect x="128" y="51" width="18" height="11" rx="2"/><rect x="156" y="51" width="18" height="11" rx="2"/><rect x="184" y="51" width="18" height="11" rx="2"/><rect x="212" y="51" width="18" height="11" rx="2"/><rect x="240" y="51" width="18" height="11" rx="2"/><rect x="268" y="51" width="18" height="11" rx="2"/><rect x="296" y="51" width="18" height="11" rx="2"/><rect x="160" y="27" width="104" height="10" rx="2"/></g>
-</svg>
-</header>
-
-<main>
+<div id="clk"><b id="now">--:--</b><span id="today"></span></div>
+</div></header>
 
 <style>
-#status{margin-top:-46px;position:relative;z-index:2;display:flex;gap:14px;align-items:center;background:var(--paper);border-radius:6px;padding:16px 18px;box-shadow:0 10px 24px -14px rgba(20,10,10,.55);border-left:12px solid var(--mute)}
-#status .dot{flex:none;width:22px;height:22px;border-radius:50%;background:var(--mute)}
-#status b{display:block;font:800 26px/1.15 Rubik,sans-serif}
-#status small{display:block;font-size:18px;color:var(--mute);margin-top:4px}
+#app{max-width:1400px;margin:0 auto;padding:8px 10px 30px;display:grid;gap:10px}
+#colA{display:flex;flex-direction:column;gap:8px}
+#colA>*,#colC>*{flex:none}
+#status{display:flex;gap:10px;align-items:center;padding:8px 12px;border-left:10px solid var(--mute)}
+#status .dot{flex:none;width:18px;height:18px;border-radius:50%;background:var(--mute)}
+#status b{font:800 20px/1.15 Rubik,sans-serif}
+#status small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
 #status.ok{border-color:var(--ok)}#status.ok .dot{background:var(--ok)}
-#status.warn{border-color:var(--sig);background:#fff6c2;color:#111}#status.warn .dot{background:#e0a800}#status.warn small{color:#3b3b3b}
+#status.warn{border-color:#e0a800;background:#fff6c2;color:#111}#status.warn .dot{background:#e0a800}#status.warn small{color:#333}
 #status.stop{border-color:var(--lfc);background:#000;color:#fff}#status.stop .dot{background:var(--lfc)}#status.stop b{color:var(--sig)}#status.stop small{color:#ddd}
-</style>
-<div id="status" role="status"><span class="dot"></span><div><b>Зареждане…</b></div></div>
-
-<style>
-#routes{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;background:var(--paper);border-radius:6px;padding:6px;gap:6px;box-shadow:inset 0 0 0 2px var(--rule)}
-#routes button{min-height:72px;border:0;border-radius:4px;background:transparent;font:700 21px/1.15 Rubik,sans-serif;color:var(--wineInk);padding:6px}
+#routes{display:grid;grid-template-columns:1fr 1fr;padding:5px;gap:5px;box-shadow:inset 0 0 0 2px var(--rule)}
+#routes button{min-height:48px;border:0;border-radius:5px;background:transparent;font:700 18px/1.1 Rubik,sans-serif;color:var(--wineInk);padding:4px}
 #routes button[aria-pressed=true]{background:var(--wine);color:#fff}
-</style>
-<div id="routes">
-  <button id="rK" aria-pressed="true">Керамоти ⇄ Лименас</button>
-  <button id="rP" aria-pressed="false">Кавала ⇄ Скала Принос</button>
-</div>
-
-<style>
-#next{display:grid;gap:16px;margin-top:18px}
-.tk{display:grid;grid-template-columns:1fr auto;background:var(--paper);border-radius:6px;position:relative;box-shadow:0 10px 22px -16px rgba(20,10,10,.6)}
-.tk .l{padding:16px 18px 18px}
-.tk .from{font-size:20px;color:var(--mute)}
-.tk .from b{color:var(--ink);font-weight:700}
-.tk .t{font:700 92px/0.95 var(--disp);color:var(--wineInk);margin:6px 0 6px}
-.tk .t span{font:600 30px/1 var(--disp);margin-right:8px}
-.tk .in{font:700 26px/1.2 Rubik,sans-serif}
-.tk .r{width:92px;background:var(--wine);color:#fff;border-radius:0 6px 6px 0;display:flex;align-items:center;justify-content:center;border-left:3px dashed var(--sky);position:relative}
-.tk .r::before,.tk .r::after{content:"";position:absolute;left:-14px;width:24px;height:24px;border-radius:50%;background:var(--sky)}
-.tk .r::before{top:-12px}.tk .r::after{bottom:-12px}
-.tk .r div{writing-mode:vertical-rl;transform:rotate(180deg);font:600 19px/1 var(--disp);letter-spacing:1px;text-align:center}
-.tk .wx{margin-top:10px;display:inline-block;font:700 19px/1.2 Rubik,sans-serif;padding:6px 10px;border-radius:4px}
+#next{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tk{padding:8px 12px 10px;border-top:8px solid var(--wine);position:relative}
+.tk::after{content:"";position:absolute;left:10px;right:10px;top:-8px;height:8px;background:repeating-linear-gradient(90deg,transparent 0 8px,var(--sky) 8px 14px);opacity:.55}
+.tk .from{font-size:16px;color:var(--mute)}
+.tk .from b{color:var(--ink)}
+.tk .t{font:700 clamp(46px,13vw,64px)/1 var(--disp);color:var(--wineInk);margin:4px 0 2px}
+.tk .t span{display:block;font:600 18px/1.1 var(--disp);color:var(--ink)}
+.tk .in{font:800 19px/1.2 Rubik,sans-serif}
+.tk .co{font-size:15px;color:var(--mute);margin-top:2px}
+.tk .then{font-size:16px;margin-top:5px;padding-top:5px;border-top:1px solid var(--rule)}
+.tk .then b{font:600 19px var(--disp);color:var(--ink)}
+.tk .wx{margin-top:6px;display:inline-block;font:700 15px/1.2 Rubik,sans-serif;padding:3px 7px;border-radius:4px}
 .w6{background:var(--sig);color:#000}.w8{background:#000;color:var(--sig)}
-.tk.none .t{font-size:40px}
+#wxm{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 12px;padding:8px 12px}
+#wxm .n{font:700 44px/1 var(--disp);color:var(--wineInk)}
+#wxm .n small{display:block;font:500 14px Rubik,sans-serif;color:var(--mute)}
+#wxm .wd{font:700 17px/1.25 Rubik,sans-serif}
+#wxm .wd small{display:block;font:400 14px Rubik,sans-serif;color:var(--mute)}
+#wxm .wv{text-align:right;font:700 30px/1 var(--disp);color:var(--wineInk)}
+#wxm .wv small{display:block;font:500 14px Rubik,sans-serif;color:var(--mute)}
+.scale{grid-column:1/-1;position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,#4fb37a 0 41%,#ffd200 41% 66%,#d8202f 66% 100%)}
+.scale i{position:absolute;top:-6px;width:6px;height:24px;margin-left:-3px;background:var(--ink);border-radius:3px;box-shadow:0 0 0 2px var(--paper)}
+#wxm .al{grid-column:1/-1;background:var(--sig);color:#000;font:700 14px/1.25 Rubik,sans-serif;padding:5px 9px;border-radius:5px}
+#lfm{display:block;width:100%;text-align:left;border:0;padding:8px 12px;border-left:10px solid var(--lfc);background:var(--paper)}
+#lfm .s{font:800 20px/1.2 Rubik,sans-serif}
+#lfm .s b{font:700 24px var(--disp);color:var(--lfc);margin:0 4px}
+#lfm .x{font-size:15px;color:var(--mute);margin-top:3px}
 </style>
-<div id="next"></div>
+<div id="app">
+<section id="colA">
+  <div id="status" class="card" role="status"><span class="dot"></span><div><b>Зареждане…</b></div></div>
+  <div id="routes" class="card">
+    <button id="rK" aria-pressed="true">Керамоти ⇄ Лименас</button>
+    <button id="rP" aria-pressed="false">Кавала ⇄ Скала Принос</button>
+  </div>
+  <div id="next"></div>
+  <div id="wxm" class="card"></div>
+  <button id="lfm" class="card"><div class="s">Ливърпул</div><div class="x">Зареждане…</div></button>
+</section>
 
 <style>
-#board{margin-top:44px;background:var(--board);color:#fff;border-radius:8px;padding:18px 14px 10px;box-shadow:0 14px 30px -18px rgba(0,0,0,.8)}
-#board h2{color:#fff;margin:0 4px 14px;font-size:27px}
-#days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-#days button{min-height:58px;border:2px solid #3a3a3a;border-radius:4px;background:#141414;color:#fff;font:700 20px Rubik,sans-serif}
+#board{background:#000;color:#fff;border-radius:8px;padding:12px 10px 6px;box-shadow:0 12px 24px -16px rgba(0,0,0,.8)}
+#board h2{color:#fff;margin:0 4px 10px}
+#days{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#days button{min-height:46px;border:2px solid #3a3a3a;border-radius:4px;background:#141414;color:#fff;font:700 17px Rubik,sans-serif}
 #days button[aria-pressed=true]{background:var(--sig);color:#000;border-color:var(--sig)}
-table{width:100%;border-collapse:collapse;margin-top:14px}
-th{font:500 18px Rubik,sans-serif;color:#bdbdbd;text-align:start;padding:6px 8px;border-bottom:2px solid #333}
-td{padding:10px 8px;border-bottom:1px solid #262626;vertical-align:top}
-td .tm{display:inline-block;font:600 40px/1 var(--disp);color:var(--sig);background:#111;border-radius:4px;padding:4px 8px;letter-spacing:1px;box-shadow:inset 0 -2px 0 #000,inset 0 18px 0 rgba(255,255,255,.05)}
-td small{display:block;font-size:16px;color:#cfcfcf;margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th{font:500 15px Rubik,sans-serif;color:#bdbdbd;text-align:start;padding:4px 6px;border-bottom:2px solid #333}
+td{padding:6px 6px;border-bottom:1px solid #222;vertical-align:middle;white-space:nowrap}
+td .tm{display:inline-block;font:600 28px/1 var(--disp);color:var(--sig);background:#111;border-radius:3px;padding:3px 6px;margin-right:6px;vertical-align:middle}
+td small{font-size:14px;color:#cfcfcf;white-space:normal}
 td.nx .tm{background:var(--sig);color:#000}
-td.nx small::before{content:"Следващ · ";color:var(--sig);font-weight:700}
-.flag{display:inline-block;font:700 15px Rubik,sans-serif;padding:2px 6px;border-radius:3px;margin-top:5px}
-#none{font:700 22px Rubik,sans-serif;padding:16px 6px;color:#fff}
+.flag{display:inline-block;font:700 13px Rubik,sans-serif;padding:1px 5px;border-radius:3px}
+#none{font:700 19px Rubik,sans-serif;padding:12px 4px;color:#fff}
 </style>
-<section id="board">
+<section id="colB">
+<div id="board">
 <h2 id="listT">Оставащи курсове днес</h2>
 <div id="days"></div>
 <table id="tbl"><thead><tr><th id="h1">От Керамоти</th><th id="h2">От Лименас</th></tr></thead><tbody></tbody></table>
 <div id="none" hidden></div>
+</div>
 </section>
 
 <style>
-#wx{background:var(--paper);border-radius:8px;padding:18px;box-shadow:0 10px 22px -16px rgba(20,10,10,.5)}
-.bf{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.bf .n{font:700 76px/1 var(--disp);color:var(--wineInk)}
-.bf .u{font:700 24px Rubik,sans-serif}
-.bf .d{font-size:20px;color:var(--mute);width:100%}
-.scale{position:relative;margin:16px 0 8px;height:26px;border-radius:13px;background:linear-gradient(90deg,#4fb37a 0%,#4fb37a 41%,#ffd200 41%,#ffd200 66%,#d8202f 66%,#7c0a14 100%)}
-.scale i{position:absolute;top:-9px;width:8px;height:44px;margin-left:-4px;background:var(--ink);border-radius:4px;box-shadow:0 0 0 3px var(--paper)}
-.ticks{display:flex;justify-content:space-between;font:500 15px Rubik,sans-serif;color:var(--mute)}
-.lg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;font-size:16px;line-height:1.25}
-.lg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
-.wave{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:2px solid var(--rule);margin-top:16px;padding-top:14px}
-.wave b{font:700 46px/1 var(--disp);color:var(--wineInk)}
-#alert{margin-top:14px;background:var(--sig);color:#000;font:700 20px/1.35 Rubik,sans-serif;padding:12px 14px;border-radius:6px}
-#stn{font-size:17px;color:var(--mute);margin-top:12px}
-</style>
-<h2>Вятър и вълни в пролива</h2>
-<div id="wx"></div>
-
-<style>
-.nh{display:flex;align-items:center;gap:12px;font:800 26px/1.1 Rubik,sans-serif;margin:26px 0 8px}
-.nh::before{content:"";width:12px;height:30px;border-radius:2px;background:var(--wine)}
-.nh.l::before{background:var(--lfc)}
-.nl{list-style:none;padding:0;margin:0;background:var(--paper);border-radius:8px;box-shadow:0 10px 22px -16px rgba(20,10,10,.5)}
-.nl li{padding:16px 18px;border-top:2px solid var(--rule)}
-.nl li:first-child{border-top:0}
-.nl .d{font-size:16px;color:var(--mute)}
-.nl a,.nl b{display:block;color:var(--ink);font:700 23px/1.25 Rubik,sans-serif;margin-top:4px;text-decoration:none}
-.nl a:hover{color:var(--wineInk)}
-.nl .s{font-size:19px;margin-top:6px;color:var(--mute)}
-</style>
-<h2>Новини</h2>
-<div class="nh">Фериботи</div>
-<ul class="nl" id="news"><li>Зареждане…</li></ul>
-
-<style>
-.prog{margin-top:12px;background:var(--paper);border-radius:8px;overflow:hidden;box-shadow:0 12px 26px -16px rgba(120,0,20,.6)}
-.prog .hd{background:var(--lfc);color:#fff;padding:12px 18px;font-size:18px;line-height:1.35}
-.prog .hd b{display:block;font:700 22px Rubik,sans-serif}
-.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:18px 12px 6px;text-align:center}
-.score .tn{font:700 21px/1.15 Rubik,sans-serif}
-.score .tn small{display:block;font:400 15px Rubik,sans-serif;color:var(--mute);margin-top:3px}
-.score .n{font:700 72px/1 var(--disp);color:var(--ink);white-space:nowrap}
-.res{text-align:center;font:700 20px Rubik,sans-serif;color:var(--lfc);padding:4px 0 12px}
-.tl{list-style:none;margin:0;padding:0 14px}
-.tl li{display:grid;grid-template-columns:3.6em 1fr;gap:10px;padding:10px 4px;border-top:1px solid var(--rule);font-size:18px;line-height:1.3;color:var(--mute)}
-.tl .min{font:600 21px/1.1 var(--disp);color:var(--ink)}
-.tl li.gl{background:light-dark(#fdeef0,#2b1418);color:var(--ink);margin:0 -14px;padding:12px 18px}
-.tl li.gl .g{font:800 22px/1.25 Rubik,sans-serif;color:var(--lfc)}
-.tl li.gl .g small{display:block;font:400 17px Rubik,sans-serif;color:var(--mute)}
-.tl li.ht{display:block;text-align:center;font:700 18px Rubik,sans-serif;color:var(--ink);background:var(--sky);margin:0 -14px;border-top:0}
-.cd{display:inline-block;width:.7em;height:.95em;border-radius:2px;vertical-align:-2px;margin-right:6px}
-details.subs{padding:0 18px 12px}
-details.subs summary{font:700 18px Rubik,sans-serif;color:var(--wineInk);padding:10px 0;cursor:pointer}
-.stats{padding:6px 18px 18px;border-top:2px solid var(--rule)}
-.stats .row{display:grid;grid-template-columns:3em 1fr 3em;align-items:center;gap:10px;margin-top:12px;font:600 24px/1 var(--disp);text-align:center}
-.stats .row span{font:500 16px Rubik,sans-serif;color:var(--mute)}
-.bar{grid-column:1/-1;display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--rule)}
+#colC{display:flex;flex-direction:column;gap:10px}
+.prog{overflow:hidden}
+.prog .hd{background:var(--lfc);color:#fff;padding:8px 14px;font-size:15px;line-height:1.3}
+.prog .hd b{display:block;font:700 18px Rubik,sans-serif}
+.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:10px 10px 2px;text-align:center}
+.score .tn{font:700 18px/1.15 Rubik,sans-serif}
+.score .tn small{display:block;font:400 13px Rubik,sans-serif;color:var(--mute)}
+.score .n{font:700 54px/1 var(--disp);white-space:nowrap}
+.res{text-align:center;font:700 17px Rubik,sans-serif;color:var(--lfc);padding:2px 0 8px}
+.tl{list-style:none;margin:0;padding:0 12px}
+.tl li{display:grid;grid-template-columns:3.2em 1fr;gap:8px;padding:6px 2px;border-top:1px solid var(--rule);font-size:16px;line-height:1.3;color:var(--mute)}
+.tl .min{font:600 18px/1.1 var(--disp);color:var(--ink)}
+.tl li.gl{background:light-dark(#fdeef0,#2b1418);color:var(--ink);margin:0 -12px;padding:8px 14px}
+.tl li.gl .g{font:800 19px/1.2 Rubik,sans-serif;color:var(--lfc)}
+.tl li.gl .g small{display:block;font:400 15px Rubik,sans-serif;color:var(--mute)}
+.tl li.ht{display:block;text-align:center;font:700 15px Rubik,sans-serif;color:var(--ink);background:var(--sky);margin:0 -12px;border-top:0;padding:4px}
+.cd{display:inline-block;width:.7em;height:.95em;border-radius:2px;vertical-align:-2px;margin-right:5px}
+details.subs{padding:0 14px 6px}
+details.subs summary{font:700 16px Rubik,sans-serif;color:var(--wineInk);padding:8px 0;cursor:pointer}
+.stats{padding:4px 14px 12px;border-top:2px solid var(--rule)}
+.stats .row{display:grid;grid-template-columns:2.6em 1fr 2.6em;align-items:center;gap:8px;margin-top:8px;font:600 20px/1 var(--disp);text-align:center}
+.stats .row span{font:500 14px Rubik,sans-serif;color:var(--mute)}
+.bar{grid-column:1/-1;display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--rule)}
 .bar i{background:var(--lfc)}.bar u{background:var(--mute);opacity:.5}
-.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.mini>div{background:var(--paper);border-radius:8px;padding:14px 16px;box-shadow:0 10px 22px -16px rgba(20,10,10,.5)}
-.mini .k{font-size:16px;color:var(--mute)}
-.mini .v{font:700 22px/1.2 Rubik,sans-serif;margin-top:4px}
-.mini .big{font:700 52px/1 var(--disp);color:var(--lfc)}
-.mini .w{font-size:16px;color:var(--mute);margin-top:4px}
-@media(max-width:480px){.mini{grid-template-columns:1fr}}
-#lfcnews{margin-top:12px}
-#foot{font-size:15px;color:var(--mute);margin-top:30px;line-height:1.5}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini>div{padding:10px 12px}
+.mini .k{font-size:14px;color:var(--mute)}
+.mini .v{font:700 18px/1.2 Rubik,sans-serif;margin-top:2px}
+.mini .big{font:700 40px/1 var(--disp);color:var(--lfc)}
+.mini .w{font-size:14px;color:var(--mute);margin-top:2px}
+.nl{list-style:none;padding:0;margin:0}
+.nl li{padding:10px 14px;border-top:2px solid var(--rule)}
+.nl li:first-child{border-top:0}
+.nl .d{font-size:14px;color:var(--mute)}
+.nl a,.nl b{display:block;color:var(--ink);font:700 19px/1.25 Rubik,sans-serif;margin-top:2px;text-decoration:none}
+.nl .s{font-size:16px;margin-top:3px;color:var(--mute)}
+.nh{display:flex;align-items:center;gap:10px;font:800 21px/1.1 Rubik,sans-serif;padding:10px 14px 4px}
+.nh::before{content:"";width:9px;height:24px;border-radius:2px;background:var(--wine)}
+.nh.l::before{background:var(--lfc)}
+#stn{font-size:14px;color:var(--mute);line-height:1.4;padding:0 2px}
 </style>
-<div class="nh l">Ливърпул</div>
-<div id="recap"></div>
-<div class="mini" id="lfc"></div>
-<ul class="nl" id="lfcnews"></ul>
-<div id="foot">Вятърът, вълните и мачовете се обновяват при всяко отваряне. Новините за фериботите се проверяват на всеки 2 часа от гръцки източници. Разписание: go-thassos.gr и thassoslines.gr.</div>
+<section id="colC">
+  <div class="card"><div class="nh">Новини за фериботите</div><ul class="nl" id="news"></ul></div>
+  <div id="recap" class="card prog"></div>
+  <div class="mini" id="lfc"></div>
+  <div class="card" id="lfcBox"><div class="nh l">Новини за Ливърпул</div><ul class="nl" id="lfcnews"></ul></div>
+  <div id="stn"></div>
+</section>
+</div>
 
-</main>
+<style>
+/* Desktop: three columns, whole page fits the window; each column scrolls on its own if needed */
+@media(min-width:1000px){
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;overflow:hidden}
+  #app{flex:1;min-height:0;width:100%;grid-template-columns:minmax(360px,1fr) minmax(300px,.85fr) minmax(360px,1fr);padding:12px 16px}
+  #colA,#colB,#colC{min-height:0;overflow:auto;scrollbar-width:thin}
+  #hello{font-size:36px}
+}
+</style>
 
 <script>
 {
@@ -221,41 +214,40 @@ function inTxt(m){if(m<1)return"тръгва сега";const h=Math.floor(m/60),
 function nextOf(r,side){const n=gr(),nm=n.h*60+n.mi;for(let off=0;off<3;off++){for(const x of deps(r,off)[side]){if(off>0||x.min>=nm)return{...x,off,wait:off*1440+x.min-nm}}}return null}
 
 function renderGreet(){const h=gr().h;$("hello").textContent=(h>=5&&h<11?"Добро утро":h>=11&&h<18?"Добър ден":"Добър вечер")+", Алексей!"}
-function renderClock(){const n=gr(),di=dayInfo(0);$("now").textContent=`${pad(n.h)}:${pad(n.mi)}`;$("today").textContent=`${DAYN[di.w]}, ${pad(di.d)}.${pad(di.m)}.${di.y}`}
+function renderClock(){const n=gr(),di=dayInfo(0);$("now").textContent=`${pad(n.h)}:${pad(n.mi)}`;$("today").textContent=`${DAYN[di.w]}, ${pad(di.d)}.${pad(di.m)}`}
 function renderStatus(){const el=$("status");const s=status&&status[R[route].key];
   const head=s?({ok:"Фериботите пътуват нормално",warn:"Внимание: възможни промени",stop:"Фериботите са спрени"}[s.level]||"Няма потвърдена информация"):"Няма данни за състоянието";
-  el.className=s?({ok:"ok",warn:"warn",stop:"stop"}[s.level]||""):"";
-  el.innerHTML=`<span class="dot"></span><div><b>${head}</b><small>${s?esc(s.text||""):"Обадете се на пристанището при съмнение."}${status&&status.updated?` Проверено ${esc(status.updated)}.`:""}</small></div>`}
+  el.className="card "+(s?({ok:"ok",warn:"warn",stop:"stop"}[s.level]||""):"");
+  el.innerHTML=`<span class="dot"></span><div><b>${head}</b><small>${s&&s.level!=="ok"?esc(s.text||"")+" ":""}${status&&status.updated?`Проверено ${esc(status.updated)}`:"Обадете се на пристанището при съмнение."}</small></div>`}
+function upcoming(r,side,n){const now=gr(),nm=now.h*60+now.mi,out=[];for(let off=0;off<2&&out.length<n;off++){for(const x of deps(r,off)[side]){if(off>0||x.min>=nm){out.push(x);if(out.length>=n)break}}}return out}
 function renderNext(){const r=R[route];
-  const tk=(from,to,x)=>{if(!x)return`<div class="tk none"><div class="l"><div class="from">От <b>${from}</b></div><div class="t">Няма курс</div></div><div class="r"><div>${to}</div></div></div>`;
-    const day=x.off===0?"":x.off===1?"утре":"вдругиден";
-    return`<div class="tk"><div class="l"><div class="from">Следващ от <b>${from}</b></div><div class="t">${day?`<span>${day}</span>`:""}${x.t}</div><div class="in">${inTxt(x.wait)}</div><div class="from" style="margin-top:4px">${esc(x.co)}</div>${wxTag(route,x.off,x.min,"wx")}</div><div class="r"><div>към ${to}</div></div></div>`};
-  $("next").innerHTML=tk(r.main,r.isl,nextOf(route,"main"))+tk(r.isl,r.main,nextOf(route,"isl"))}
+  const tk=(from,side)=>{const x=nextOf(route,side);if(!x)return`<div class="tk card"><div class="from">От <b>${from}</b></div><div class="t" style="font-size:30px">Няма курс</div></div>`;
+    const day=x.off===0?"":x.off===1?"утре":"вдругиден";const th=upcoming(route,side,3).slice(1).map(y=>`<b>${y.t}</b>`).join(", ");
+    return`<div class="tk card"><div class="from">От <b>${from}</b></div><div class="t">${day?`<span>${day}</span>`:""}${x.t}</div><div class="in">${inTxt(x.wait)}</div><div class="co">${esc(x.co)}</div>${wxTag(route,x.off,x.min,"wx")}${th?`<div class="then">После: ${th}</div>`:""}</div>`};
+  $("next").innerHTML=tk(r.main,"main")+tk(r.isl,"isl")}
 function renderDays(){const lab=o=>o===0?"Днес":o===1?"Утре":(d=>`${DAYN[d.w].slice(0,3)} ${pad(d.d)}.${pad(d.m)}`)(dayInfo(o));
   $("days").innerHTML=[0,1,2].map(o=>`<button data-o="${o}" aria-pressed="${o===dayOff}">${lab(o)}</button>`).join("")}
 function renderTable(){const r=R[route];$("h1").textContent="От "+r.main;$("h2").textContent="От "+r.isl;
   const d=deps(route,dayOff),n=gr(),nm=n.h*60+n.mi;if(dayOff===0){d.main=d.main.filter(x=>x.min>=nm);d.isl=d.isl.filter(x=>x.min>=nm)}
   const rows=Math.max(d.main.length,d.isl.length);
-  const cell=(x,i)=>x?`<td class="${dayOff===0&&i===0?"nx":""}"><span class="tm">${x.t}</span><small>${esc(x.co)}</small>${wxTag(route,dayOff,x.min,"flag")}</td>`:"<td></td>";
+  const cell=(x,i)=>x?`<td class="${dayOff===0&&i===0?"nx":""}"><span class="tm">${x.t}</span><small>${esc(x.co)}</small> ${wxTag(route,dayOff,x.min,"flag")}</td>`:"<td></td>";
   let h="";for(let i=0;i<rows;i++)h+=`<tr>${cell(d.main[i],i)}${cell(d.isl[i],i)}</tr>`;
   $("tbl").tBodies[0].innerHTML=h;$("tbl").hidden=!rows;const none=$("none");none.hidden=rows>0;none.textContent=rows?"":(dayOff===0?"Няма повече курсове днес. Вижте утре.":"Няма курсове в разписанието за този ден.");
   const di=dayInfo(dayOff);$("listT").textContent=dayOff===0?"Оставащи курсове днес":`Всички курсове, ${DAYN[di.w]} ${pad(di.d)}.${pad(di.m)}`}
-function renderWx(){const el=$("wx");if(!wx||!wx.now){el.innerHTML=`<div style="font-size:20px">Няма данни за времето в момента.</div>`;return}
+function renderWx(){const el=$("wxm");
+  if(!wx||!wx.now){el.innerHTML=`<div class="wd" style="grid-column:1/-1">Няма данни за времето в момента.</div>`}else{
   const s=wx.now[R[route].wx]||{},wave=wx.now[R[route].wave],b=s.w!=null?bf(s.w):null;
-  const word=b==null?"":b<=4?"Спокойно море. Фериботите пътуват.":b<=7?"Неприятно люлеене. Възможни закъснения.":"Много силен вятър. Фериботите често спират.";
-  el.innerHTML=`<div class="bf"><span class="n">${b??"–"}</span><span class="u">бала вятър</span><span class="d">${s.w!=null?Math.round(s.w)+" км/ч, пориви до "+Math.round(s.g)+" км/ч":""}${s.dir?", "+esc(s.dir):""}</span></div>
-  <div class="scale">${b!=null?`<i style="left:${Math.min(b,12)/12*100}%"></i>`:""}</div><div class="ticks"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span></div>
-  <div style="font:700 21px/1.3 Rubik,sans-serif;margin-top:12px">${word}</div>
-  <div class="wave"><span>Височина на вълните</span><b>${wave!=null?String(wave).replace(".",","):"–"} м</b></div>
-  ${wx.alert?`<div id="alert">${esc(wx.alert)}</div>`:""}
-  ${wx.station?`<div id="stn">Метеостанция ${esc(wx.station.name||"")} в ${esc(wx.station.time||"")}: ${esc(wx.station.text||"")} (meteo.gr). Оценката по бала е по прогнозата. Решението за плаване е на пристанищната власт.</div>`:""}`}
+  const word=b==null?"":b<=4?"Спокойно море":b<=7?"Люлее, възможни закъснения":"Много силен вятър, може да спрат";
+  el.innerHTML=`<div class="n">${b??"–"}<small>бала</small></div><div class="wd">${word}<small>${s.w!=null?"вятър "+Math.round(s.w)+" км/ч, пориви "+Math.round(s.g):""}${s.dir?", "+esc(s.dir):""}</small></div><div class="wv">${wave!=null?String(wave).replace(".",","):"–"} м<small>вълни</small></div>
+  <div class="scale">${b!=null?`<i style="left:${Math.min(b,12)/12*100}%"></i>`:""}</div>${wx.alert?`<div class="al">${esc(wx.alert)}</div>`:""}`}
+  $("stn").textContent=wx&&wx.station?`Метеостанция ${wx.station.name||""} в ${wx.station.time||""}: ${wx.station.text||""} (meteo.gr). Баловете са оценка по прогнозата. Решението за плаване е на пристанищната власт. Разписание: go-thassos.gr и thassoslines.gr.`:""}
 const li=x=>`<li><div class="d">${esc(x.date||"")}${x.source?", "+esc(x.source):""}</div>${/^https:\/\//.test(x.url||"")?`<a href="${esc(x.url)}">${esc(x.title)}</a>`:`<b>${esc(x.title)}</b>`}${x.text?`<div class="s">${esc(x.text)}</div>`:""}</li>`;
 function renderNews(){const it=news&&news.items;$("news").innerHTML=it&&it.length?it.slice(0,8).map(li).join(""):"<li>Няма нови съобщения за фериботите.</li>"}
 
 const TEAM=n=>n==="Liverpool"?"Ливърпул":n;
 const COMP={"eng.1":"Висша лига","uefa.champions":"Шампионска лига"};
 const fmtD=iso=>{const p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Athens",weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(iso)).forEach(x=>p[x.type]=x.value);const W={Mon:"понеделник",Tue:"вторник",Wed:"сряда",Thu:"четвъртък",Fri:"петък",Sat:"събота",Sun:"неделя"};return`${W[p.weekday]||""}, ${p.day}.${p.month} в ${p.hour}:${p.minute} ч.`};
-function renderRecap(){const el=$("recap");const r=lfc&&lfc.recap;if(!r){el.innerHTML=lfc===null?`<div class="prog"><div class="hd"><b>Няма връзка с футболните данни в момента.</b></div></div>`:"";return}
+function renderRecap(){const el=$("recap");const r=lfc&&lfc.recap;el.hidden=!r;if(!r){el.innerHTML="";return}
   const main=[],subs=[];
   r.events.forEach(e=>{
     if(e.k==="ht")main.push(`<li class="ht">Полувреме ${esc(e.t)}</li>`);
@@ -263,19 +255,22 @@ function renderRecap(){const el=$("recap");const r=lfc&&lfc.recap;if(!r){el.inne
     else if(e.k==="card")main.push(`<li><div class="min">${esc(e.m)}</div><div><span class="cd" style="background:${e.red?"#d00":"#f5c400"}"></span>${esc(e.p)}, ${esc(TEAM(e.team))}</div></li>`);
     else if(e.k==="sub")subs.push(`<li><div class="min">${esc(e.m)}</div><div>${esc(TEAM(e.team))}: влиза ${esc(e.p)} за ${esc(e.out)}</div></li>`)});
   const S=r.stats,row=(lab,k,pct)=>{if(!S||S.h[k]==null)return"";const a=parseFloat(S.h[k])||0,b=parseFloat(S.a[k])||0,t=a+b||1;return`<div class="row"><div>${esc(S.h[k])}</div><span>${lab}</span><div>${esc(S.a[k])}</div><div class="bar"><i style="width:${a/t*100}%"></i><u style="width:${b/t*100}%"></u></div></div>`};
-  el.innerHTML=`<div class="prog"><div class="hd"><b>Последен мач, ${esc(r.comp)}</b>${esc(fmtD(r.date))}${r.venue?", "+esc(r.venue):""}</div>
+  el.innerHTML=`<div class="hd"><b>Последен мач, ${esc(r.comp)}</b>${esc(fmtD(r.date))}${r.venue?", "+esc(r.venue):""}</div>
   <div class="score"><div class="tn">${esc(TEAM(r.home))}<small>домакин</small></div><div class="n">${esc(r.hs)} : ${esc(r.as)}</div><div class="tn">${esc(TEAM(r.away))}<small>гост</small></div></div>
   <div class="res">${esc(r.res)}</div><ul class="tl">${main.join("")}</ul>
   ${subs.length?`<details class="subs"><summary>Смени (${subs.length})</summary><ul class="tl">${subs.join("")}</ul></details>`:""}
-  ${S?`<div class="stats">${row("Владение %","possessionPct")}${row("Удари","totalShots")}${row("Точни удари","shotsOnTarget")}${row("Корнери","wonCorners")}</div>`:""}</div>`}
+  ${S?`<div class="stats">${row("Владение %","possessionPct")}${row("Удари","totalShots")}${row("Точни удари","shotsOnTarget")}${row("Корнери","wonCorners")}</div>`:""}`}
 function renderLfc(){renderRecap();const h=[];const n=lfc&&lfc.next,t=lfc&&lfc.table;
   if(n)h.push(`<div><div class="k">Следващ мач, ${esc(n.comp)}</div><div class="v">${esc(TEAM(n.home))} - ${esc(TEAM(n.away))}</div><div class="w">${esc(fmtD(n.date))}${n.venue?"<br>"+esc(n.venue):""}</div></div>`);
   if(t)h.push(`<div><div class="k">Висша лига</div><div class="big">${esc(t.rank)}-о</div><div class="w">място, ${esc(t.pts)} точки от ${esc(t.gp)} мача<br>${esc(t.w)} победи, ${esc(t.d)} равни, ${esc(t.l)} загуби</div></div>`);
-  $("lfc").innerHTML=h.join("");$("lfc").hidden=!h.length;
-  const it=lfcNews&&lfcNews.items;$("lfcnews").innerHTML=it&&it.length?it.slice(0,8).map(li).join(""):"";$("lfcnews").hidden=!(it&&it.length)}
+  $("lfc").innerHTML=h.map(x=>x.replace("<div>",'<div class="card">')).join("");$("lfc").hidden=!h.length;
+  const it=lfcNews&&lfcNews.items;$("lfcnews").innerHTML=it&&it.length?it.slice(0,6).map(li).join(""):"";$("lfcBox").hidden=!(it&&it.length);
+  const r=lfc&&lfc.recap,m=$("lfm");
+  m.innerHTML=r?`<div class="s">${esc(TEAM(r.homeS))}<b>${esc(r.hs)}:${esc(r.as)}</b>${esc(TEAM(r.awayS))}</div><div class="x">${n?`Следващ: ${esc(TEAM(n.homeS||n.home))} - ${esc(TEAM(n.awayS||n.away))}, ${esc(fmtD(n.date))}`:esc(r.res)}</div>`:`<div class="s">Ливърпул</div><div class="x">${lfc===null?"Няма връзка с футболните данни.":"Зареждане…"}</div>`}
 
 function renderAll(){renderGreet();renderClock();renderStatus();renderNext();renderDays();renderTable();renderWx();renderNews();renderLfc();
   $("rK").setAttribute("aria-pressed",route==="k");$("rP").setAttribute("aria-pressed",route==="p")}
+$("lfm").addEventListener("click",()=>{const e=$("recap");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})});
 $("rK").addEventListener("click",()=>{route="k";try{localStorage.setItem("ferry_route","k")}catch(e){}renderAll()});
 $("rP").addEventListener("click",()=>{route="p";try{localStorage.setItem("ferry_route","p")}catch(e){}renderAll()});
 $("days").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;dayOff=+b.dataset.o;renderDays();renderTable()});
@@ -307,10 +302,10 @@ async function loadLfc(){try{
   const nx=all.filter(x=>state(x)!=="post").sort((a,b)=>new Date(a.e.date)-new Date(b.e.date))[0];
   const side=(c,ha)=>c.competitors.find(t=>t.homeAway===ha),sc=x=>x&&typeof x==="object"?x.displayValue:x;
   const o={};
-  if(nx){const c=nx.e.competitions[0];o.next={comp:COMP[nx.l],home:side(c,"home").team.displayName,away:side(c,"away").team.displayName,date:nx.e.date,venue:c.venue&&c.venue.fullName}}
+  if(nx){const c=nx.e.competitions[0];o.next={comp:COMP[nx.l],home:side(c,"home").team.displayName,away:side(c,"away").team.displayName,homeS:side(c,"home").team.shortDisplayName,awayS:side(c,"away").team.shortDisplayName,date:nx.e.date,venue:c.venue&&c.venue.fullName}}
   if(st){const en=st.children[0].standings.entries.find(e=>e.team.id==="364");if(en){const g=n=>(en.stats.find(s=>s.name===n)||{}).displayValue;o.table={rank:g("rank"),pts:g("points"),gp:g("gamesPlayed"),w:g("wins"),d:g("ties"),l:g("losses")}}}
   if(done){const c=done.e.competitions[0],H=side(c,"home"),A=side(c,"away"),lv=H.team.id==="364"?H:A,op=lv===H?A:H,a=+sc(lv.score),b=+sc(op.score);
-    const r={comp:COMP[done.l],date:done.e.date,venue:c.venue&&c.venue.fullName,home:H.team.displayName,away:A.team.displayName,hs:sc(H.score),as:sc(A.score),res:a>b?"Победа за Ливърпул":a<b?"Загуба за Ливърпул":"Равен мач",events:[],stats:null};
+    const r={comp:COMP[done.l],date:done.e.date,venue:c.venue&&c.venue.fullName,home:H.team.displayName,away:A.team.displayName,homeS:H.team.shortDisplayName||H.team.displayName,awayS:A.team.shortDisplayName||A.team.displayName,hs:sc(H.score),as:sc(A.score),res:a>b?"Победа за Ливърпул":a<b?"Загуба за Ливърпул":"Равен мач",events:[],stats:null};
     try{const sm=await getJ(EB+done.l+"/summary?event="+done.e.id);
       if(sm.gameInfo&&sm.gameInfo.venue&&sm.gameInfo.venue.fullName)r.venue=sm.gameInfo.venue.fullName;
       let h=0,aw=0;const hid=H.team.id;
