@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ферибот Тасос</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5a1018">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f1f0,#0c0a0b);--card:light-dark(#ffffff,#1b1214);--ink:light-dark(#170507,#fff6f5);--red:light-dark(#7d1a24,#ff7b86);--soft:light-dark(#f3e1e2,#33171b);--line:light-dark(#7d1a24,#ff7b86);--sea:light-dark(#7d1a24,#ff9aa3);--lfc:#c8102e;--ok:#0b6b2a;--warn:#ffd400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 22px/1.35 Roboto,system-ui,Arial,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:0 14px 40px}
+h2{font-size:30px;font-weight:900;margin:34px 0 10px;color:var(--red)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px solid var(--sea);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+#top{background:linear-gradient(160deg,#3a0a10 0%,#7a1a24 45%,#9a2a33 60%,#5a1018 100%);color:#fff;margin:0 -14px 16px;padding:16px 18px 0;position:relative}
+#top::after{content:"";display:block;height:10px;background:#0e0e10;border-top:3px solid #fff;margin:0 -18px}
+#top h1{margin:0;font-size:36px;font-weight:900;line-height:1.05}
+#clock{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 0}
+#clock b{font-size:52px;font-weight:900}
+#clock span{font-size:21px}
+#top svg{display:block;width:100%;height:auto;margin-top:4px}
+#status{border-radius:14px;box-shadow:0 4px 0 rgba(0,0,0,.18);padding:18px 18px;font-size:28px;font-weight:900;line-height:1.2;border:4px solid var(--line)}
+#status small{display:block;font-size:20px;font-weight:500;margin-top:8px}
+#status.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+#status.warn{background:var(--warn);color:#000;border-color:#000}
+#status.stop{background:#0e0e10;color:var(--warn);border-color:var(--warn)}
+#status.unk{background:var(--card);color:var(--ink)}
+</style>
+<header id="top">
+<h1>Ферибот Тасос</h1>
+<div id="clock"><b id="now">--:--</b><span id="today"></span></div>
+<svg viewBox="0 0 600 120" aria-hidden="true">
+<path d="M455 74 L472 42 Q525 30 600 42 V74Z" fill="rgba(255,255,255,.16)"/>
+<path d="M0 94 Q30 86 60 94 T120 94 T180 94 T240 94 T300 94 T360 94 T420 94 T480 94 T540 94 T600 94 V120 H0Z" fill="rgba(255,255,255,.14)"/>
+<g transform="translate(140,12)">
+<path d="M0 62 H310 L290 92 H22 Z" fill="#fff"/>
+<rect x="38" y="38" width="220" height="24" rx="3" fill="#fff"/>
+<rect x="92" y="17" width="116" height="23" rx="3" fill="#fff"/>
+<rect x="166" y="0" width="16" height="19" fill="#0e0e10"/><rect x="166" y="0" width="16" height="5" fill="#c8102e"/>
+<g fill="#0e0e10"><rect x="50" y="45" width="16" height="10" rx="2"/><rect x="74" y="45" width="16" height="10" rx="2"/><rect x="98" y="45" width="16" height="10" rx="2"/><rect x="122" y="45" width="16" height="10" rx="2"/><rect x="146" y="45" width="16" height="10" rx="2"/><rect x="170" y="45" width="16" height="10" rx="2"/><rect x="194" y="45" width="16" height="10" rx="2"/><rect x="218" y="45" width="16" height="10" rx="2"/><rect x="106" y="23" width="88" height="9" rx="2"/></g>
+<rect x="0" y="72" width="310" height="5" fill="#c8102e"/>
+</g>
+<path d="M0 106 Q30 98 60 106 T120 106 T180 106 T240 106 T300 106 T360 106 T420 106 T480 106 T540 106 T600 106 V120 H0Z" fill="rgba(255,255,255,.26)"/>
+</svg>
+</header>
+<div id="status" class="unk" role="status">Зареждане…</div>
+
+<style>
+#routes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+#routes button{min-height:84px;border:4px solid var(--line);border-radius:14px;background:var(--card);color:var(--red);font-size:24px;font-weight:900;line-height:1.15;padding:8px}
+#routes button[aria-pressed=true]{background:linear-gradient(160deg,#5a1018,#8c2530);color:#fff;border-color:#0e0e10;box-shadow:inset 0 -5px 0 #0e0e10}
+</style>
+<div id="routes">
+  <button id="rK" aria-pressed="true">Керамоти<br>⇄ Лименас</button>
+  <button id="rP" aria-pressed="false">Кавала<br>⇄ Скала Принос</button>
+</div>
+
+<style>
+.next{display:grid;gap:12px;margin-top:16px}
+.card{border:4px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.card .from{font-size:24px;font-weight:700}
+.card .t{font-size:84px;font-weight:900;line-height:1;margin:6px 0 4px;letter-spacing:-1px;color:var(--red)}
+.card .in{font-size:28px;font-weight:900;color:var(--sea)}
+.card .co{font-size:22px;margin-top:4px}
+.card .wx{margin-top:8px;font-size:22px;font-weight:700;padding:6px 10px;border-radius:8px;display:inline-block}
+.wx.w6{background:var(--warn);color:#000}.wx.w8{background:#0e0e10;color:var(--warn)}
+</style>
+<div class="next" id="next"></div>
+
+<style>
+#days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+#days button{min-height:64px;border:3px solid var(--line);border-radius:12px;background:var(--card);color:var(--red);font-size:22px;font-weight:900;padding:4px}
+#days button[aria-pressed=true]{background:#0e0e10;color:#fff;border-color:var(--line)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:28px;background:var(--card)}
+th{font-size:20px;text-align:start;padding:10px 8px;background:#0e0e10;color:#fff;border-bottom:4px solid var(--lfc)}
+td{padding:10px 8px;border-bottom:2px solid var(--soft);font-weight:900;vertical-align:top}
+td small{display:block;font-size:17px;font-weight:500}
+tr.gone td{opacity:.38;font-weight:500}
+tr.nx td{background:var(--soft)}
+.flag{display:inline-block;font-size:16px;font-weight:900;padding:1px 6px;border-radius:6px;margin-top:3px}
+.flag.w6{background:var(--warn);color:#000}.flag.w8{background:#0e0e10;color:var(--warn)}
+#none{font-size:26px;font-weight:900;padding:16px 0}
+</style>
+<h2 id="listT">Оставащи курсове днес</h2>
+<div id="days"></div>
+<table id="tbl"><thead><tr><th id="h1">От Лименас</th><th id="h2">От Керамоти</th></tr></thead><tbody></tbody></table>
+<div id="none" hidden></div>
+
+<style>
+#wx{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#wx .card .t{font-size:56px}
+#wx .card .l{font-size:22px;font-weight:700}
+#wxnote,#stn,#alert{font-size:20px;margin-top:10px}
+#alert{background:var(--warn);color:#000;font-weight:900;padding:12px 14px;border-radius:12px;font-size:22px}
+</style>
+<h2>Вятър и вълни в пролива</h2>
+<div id="wx"></div>
+<div id="alert" hidden></div>
+<div id="stn"></div>
+<div id="wxnote">Над 6 бала по Бофорт пътуването е неприятно. Над 8 бала фериботите често спират. Това е оценка по прогнозата. Официалното решение е на пристанищната власт.</div>
+
+<style>
+#news{list-style:none;padding:0;margin:0}
+#news li{border-bottom:2px solid var(--soft);padding:12px 0}
+#news .d{font-size:18px;font-weight:700}
+#news a{color:var(--sea);font-weight:900;font-size:24px}
+#news .s{font-size:18px}
+</style>
+<h2>Новини за фериботите</h2>
+<ul id="news"><li>Зареждане…</li></ul>
+
+<style>
+.links a{display:block;border:3px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;color:var(--red);background:var(--card);text-decoration:none;font-weight:900;font-size:24px}
+.links span{display:block;font-weight:500;font-size:18px}
+#upd{font-size:17px;margin-top:26px;line-height:1.5}
+</style>
+<h2>Полезно</h2>
+<div class="links">
+  <a href="https://www.marinetraffic.com/en/ais/home/centerx:24.62/centery:40.83/zoom:11">Корабите на живо на картата<span>MarineTraffic, проливът Керамоти - Тасос</span></a>
+  <a href="https://www.meteo.gr/cf.cfm?city_id=71">Времето на Тасос<span>meteo.gr, Национална обсерватория Атина</span></a>
+  <a href="https://www.go-thassos.gr/gr/thassos-ferry-schedules-prices">Разписание и цени<span>go-thassos.gr, основен източник</span></a>
+  <a href="https://www.thassoslines.gr/p/thassos-ferry-schedules.html">Кой ферибот кога пътува<span>thassoslines.gr</span></a>
+</div>
+
+<style>
+.price{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:26px;font-weight:900;border:4px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);color:var(--red)}
+.price span{color:var(--ink)}
+.price span{font-weight:500;font-size:22px}
+.tel{border:4px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;background:var(--card)}
+.tel b{color:var(--red)}
+.tel b{display:block;font-size:34px;font-weight:900}
+</style>
+<h2>Цена на билета</h2>
+<div class="price" id="price"></div>
+<div style="font-size:18px;margin-top:8px">Билети само на гишето на пристанището. Може с карта. Източник: go-thassos.gr</div>
+
+<h2>Телефони</h2>
+<div class="tel"><div class="from">Пристанище Керамоти</div><b>+30 25910 51204</b></div>
+<div class="tel"><div class="from">Пристанищна власт Тасос</div><b>+30 2593 022106</b></div>
+<div style="font-size:18px;margin-top:8px">Обадете се при съмнение дали фериботът тръгва.</div>
+<div id="upd"></div>
+
+</main>
+
+<script>
+{
+// Winter timetable, source thassoslines.gr (update of 14.12.2026). Companies rotate on a 23-day cycle from 01.11.2026.
+// Row: [time from island, time from mainland, 23 company codes separated by |]
+const SEED={start:"2026-11-01",cycle:23,src:"thassoslines.gr",srcUpd:"14.12.2026",
+k:[["-","05:00","TF|AN|TL|TF|TS|AN|TF|TL|||TS|TF|AN|TL|TF|||TF|TL|TF||TF|TS"],["05:00","06:00","TS|TF|AN|TL|TF|TS|AN|TF|TL||TF|TS|TF|AN|TL||TS|AN|TF|TL||AN|TF"],["-","06:00","|||||||||||||||TF|||||TF||"],["-","06:30","TF|TS|TF|AN|TL|TF|TS|AN|TF|TL|AN|TF|TS|TF|AN|TL|TF|TS|AN|TF||TF|AN"],["06:00","07:15","AN|TF|TS|TF|AN|TL|TF|TS|||TL|AN|TF|TS|TF||TL|TF|TS|AN||TL|TF"],["-","07:15","|||||||||TF|||||||||||||"],["07:00","08:15","TF|AN|TF|TS|TF|AN|TL|TF|TS|AN|TF|TL|AN|TF|TS||AN|TL|TF|TS|AN|TF|TL"],["07:45","09:00","TL|TF|AN|TF|TS|TF|AN|TL|TF|TS|AN|TF|TL|AN|TF|TS|TF|AN|TL|TF|TS|AN|TF"],["08:30","09:45","TF|TL|TF|AN|TF|TS|TF|AN|TL|TF|TS|AN|TF|TL|AN|TF|TS|TF|AN|TL|TF|TS|AN"],["09:30","10:45","AN|TF|TL|TF|AN|TF|TS|TF|AN|TL|TF|TS|AN|TF|TL|AN|TF|TS|TF|AN|TL|TF|TS"],["10:15","11:30","TS|AN|TF|TL|TF|AN|TF|TS|TF|AN|TL|TF|TS|AN|TF|TL|AN|TF|TS|TF|AN|TL|TF"],["11:00","12:15","TF|TS|AN|TF|TL|TF|AN|TF|TS|TF|AN|TL|TF|TS|AN|TF|TL|AN|TF|TS|TF|AN|TL"],["12:00","13:15","TL|TF|TS|AN|TF|TL|TF|AN||TS|TF|AN|TL|TF|TS|AN|TF|TL|AN|TF|TS|TF|AN"],["12:45","14:00","AN|TL|TF|TS|AN|TF|TL|TF|AN||TS|TF|AN|TL|TF|TS|AN|TF|TL|AN||TS|TF"],["13:30","14:45","TF|AN|TL|TF|TS|AN|TF|TL||AN|TF|TS|TF|AN|TL||TS|AN|TF|TL||TF|TS"],["14:15","15:30","TS|TF|AN|TL|TF|TS|AN|TF|TL||AN|TF|TS|TF|AN|TL|TF|TS|AN|TF|TL|AN|TF"],["15:00","16:15","TF|TS|TF|AN|TL|TF|TS|AN||TL|TF|AN|TF|TS|TF||TL|TF|TS|AN||TL|AN"],["15:45","17:00","AN|TF|TS|TF|AN|TL|TF|TS||TF|TL|TF|AN|TF|TS||AN|TL|TF|TS|AN|TF|TL"],["16:30","17:45","TL|AN|TF|TS|TF|AN|TL|TF|TS|AN|TF|TL|TF|AN|TF|TS|TF|AN|TL|TF|TS|AN|TF"],["17:15","18:30","TF|TL|AN|TF|TS|TF|AN|TL|TF|TS|AN|TF|TL|TF|AN|TF|TS|TF|AN|TL|TF|TS|AN"],["18:00","19:30","AN|TF|TL|AN|TF|TS|TF|AN|TL|TF|TS|AN|TF|TL|TF|AN|TF|TS|TF|AN|TL|TF|TS"],["18:45","-","TS|AN|TF|TL|AN|TF|TS|TF||TL|TF|TS|AN|TF|TL||AN|TF|TS|TF|AN|TL|TF"],["19:30","20:30","TF|TS|AN|TF|TL|AN|TF|TS|TF|AN|TL|TF|TS|AN|TF|TL|TF|AN|TF|TS|TF|AN|TL"],["20:30","-","TL|TF|TS|AN|TF|TL|AN|TF|TS|TF|AN|TL|TF|TS|AN|TF|TL|TF|AN|TF|TS|TF|AN"]],
+p:[["07:15","09:15","AN|AN|AN|AN|AN|AN|AN|AN||AN|AN|AN|AN|AN|AN||AN|AN|AN|AN|AN|AN|AN"],["12:00","14:00","AN|AN|AN|AN|AN|AN|AN|AN||AN|AN|AN|AN|AN|AN||AN|AN|AN|AN|AN|AN|AN"],["15:45","17:30","AN|AN|AN|AN|AN|AN|AN|AN||AN|AN|AN|AN|AN|AN||AN|AN|AN|AN|AN|AN|AN"]]};
+
+const CO={TF:"Thassos Ferries",AN:"ANETH",TL:"Thassos Link",TS:"Thassos Seaways"};
+const R={
+  k:{key:"keramoti",isl:"Лименас",main:"Керамоти",wx:"keramoti",wave:"waveK"},
+  p:{key:"prinos",isl:"Скала Принос",main:"Кавала",wx:"prinos",wave:"waveP"}
+};
+const DAYN=["неделя","понеделник","вторник","сряда","четвъртък","петък","събота"];
+const MON=["януари","февруари","март","април","май","юни","юли","август","септември","октомври","ноември","декември"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+
+let route="k", dayOff=0, sched=SEED, status=null, wx=null, news=null;
+try{const r=localStorage.getItem("ferry_route");if(r==="k"||r==="p")route=r}catch(e){}
+
+// Greek local time as plain numbers
+function gr(){const p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Athens",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{y:+p.year,m:+p.month,d:+p.day,h:+p.hour,mi:+p.minute}}
+function dayInfo(off){const n=gr();const dt=new Date(Date.UTC(n.y,n.m-1,n.d+off));return{y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate(),w:dt.getUTCDay(),ms:dt.getTime()}}
+function colFor(di){const [sy,sm,sd]=sched.start.split("-").map(Number);const diff=Math.round((di.ms-Date.UTC(sy,sm-1,sd))/864e5);if(diff<0)return -1;return diff%sched.cycle}
+// departures for a day: [{t:"HH:MM",min,co,side:"isl"|"main"}]
+function deps(r,off){const di=dayInfo(off),c=colFor(di);const out={isl:[],main:[]};if(c<0)return out;
+  for(const row of sched[r]){const code=(row[2].split("|")[c]||"").trim();if(!code)continue;
+    if(row[0]&&row[0]!=="-")out.isl.push({t:row[0],co:CO[code]||code});
+    if(row[1]&&row[1]!=="-")out.main.push({t:row[1],co:CO[code]||code});}
+  const m=x=>{const[h,mm]=x.t.split(":").map(Number);x.min=h*60+mm};out.isl.forEach(m);out.main.forEach(m);
+  out.isl.sort((a,b)=>a.min-b.min);out.main.sort((a,b)=>a.min-b.min);return out}
+
+// wind at a given day offset + minute, from task-provided hourly forecast
+function bf(kmh){const t=[1,6,12,20,29,39,50,62,75,89,103,118];let b=0;for(const x of t){if(kmh>=x)b++;else break}return b}
+function windAt(r,off,min){if(!wx||!wx.hourly||!wx.hourly.time)return null;const di=dayInfo(off);const key=`${di.y}-${pad(di.m)}-${pad(di.d)}T${pad(Math.floor(min/60))}:00`;const i=wx.hourly.time.indexOf(key);if(i<0)return null;const s=wx.hourly[R[r].wx];if(!s)return null;return{w:s.w[i],g:s.g[i],b:bf(s.w[i])}}
+function wxTag(r,off,min,cls){const x=windAt(r,off,min);if(!x||x.b<6)return"";return `<span class="${cls} ${x.b>=8?"w8":"w6"}">${x.b>=8?"Много силен вятър":"Силен вятър"}: ${x.b} бала</span>`}
+
+function inTxt(mins){if(mins<1)return"тръгва сега";const h=Math.floor(mins/60),m=mins%60;if(!h)return`след ${m} мин.`;return`след ${h} ч. ${m?m+" мин.":""}`.trim()}
+function nextOf(r,side){const n=gr(),nm=n.h*60+n.mi;for(let off=0;off<3;off++){const list=deps(r,off)[side];for(const x of list){if(off>0||x.min>=nm)return{...x,off,wait:off*1440+x.min-nm}}}return null}
+
+function renderClock(){const n=gr(),di=dayInfo(0);$("now").textContent=`${pad(n.h)}:${pad(n.mi)}`;$("today").textContent=`${DAYN[di.w]}, ${pad(di.d)}.${pad(di.m)}.${di.y} · гръцко време`}
+
+function renderStatus(){const el=$("status");const s=status&&status[R[route].key];
+  if(!s){el.className="unk";el.innerHTML="Няма данни за състоянието.<small>Проверете новините по-долу или се обадете на пристанището.</small>";return}
+  const cls={ok:"ok",warn:"warn",stop:"stop"}[s.level]||"unk";
+  const head={ok:"Фериботите пътуват нормално",warn:"Внимание: възможни промени",stop:"ФЕРИБОТИТЕ СА СПРЕНИ"}[s.level]||"Няма потвърдена информация";
+  el.className=cls;el.innerHTML=`${head}<small>${esc(s.text||"")}${status.updated?` · проверено ${esc(status.updated)}`:""}</small>`}
+
+function renderNext(){const r=R[route];const a=nextOf(route,"main"),b=nextOf(route,"isl");
+  const card=(from,x)=>{if(!x)return`<div class="card"><div class="from">${from}</div><div class="in">Няма курсове в разписанието.</div></div>`;
+    const day=x.off===0?"":x.off===1?"утре ":"вдругиден ";
+    return`<div class="card"><div class="from">Следващ от ${from}</div><div class="t">${day?`<span style="font-size:34px">${day}</span>`:""}${x.t}</div><div class="in">${inTxt(x.wait)}</div><div class="co">${esc(x.co)}</div>${wxTag(route,x.off,x.min,"wx")}</div>`};
+  $("next").innerHTML=card(r.main,a)+card(r.isl,b)}
+
+function renderDays(){const lab=o=>{if(o===0)return"Днес";if(o===1)return"Утре";const d=dayInfo(o);return`${DAYN[d.w].slice(0,3)} ${pad(d.d)}.${pad(d.m)}`};
+  $("days").innerHTML=[0,1,2].map(o=>`<button data-o="${o}" aria-pressed="${o===dayOff}">${lab(o)}</button>`).join("")}
+
+function renderTable(){const r=R[route];$("h1").textContent="От "+r.main;$("h2").textContent="От "+r.isl;
+  const d=deps(route,dayOff),n=gr(),nm=n.h*60+n.mi;if(dayOff===0){d.main=d.main.filter(x=>x.min>=nm);d.isl=d.isl.filter(x=>x.min>=nm)}const rows=Math.max(d.main.length,d.isl.length);
+  const nxM=dayOff===0?d.main.find(x=>x.min>=nm):null,nxI=dayOff===0?d.isl.find(x=>x.min>=nm):null;
+  const cell=(x,nx)=>x?`<td class="${dayOff===0&&x.min<nm?"gone":""}" style="${x===nx?"background:var(--soft)":""}">${x.t}${x===nx?" ◀":""}<small>${esc(x.co)}</small>${wxTag(route,dayOff,x.min,"flag")}</td>`:"<td></td>";
+  let h="";for(let i=0;i<rows;i++){const a=d.main[i],b=d.isl[i];const gone=dayOff===0&&(!a||a.min<nm)&&(!b||b.min<nm);h+=`<tr class="${gone?"gone":""}">${cell(a,nxM)}${cell(b,nxI)}</tr>`}
+  $("tbl").tBodies[0].innerHTML=h;const none=$("none");none.hidden=rows>0;none.textContent=rows?"":(dayOff===0?"Няма повече курсове днес. Вижте утре.":"Няма курсове в разписанието за този ден.");
+  const di=dayInfo(dayOff);$("listT").textContent=dayOff===0?"Оставащи курсове днес":`Всички курсове · ${pad(di.d)}.${pad(di.m)}`}
+
+function renderWx(){const el=$("wx");if(!wx||!wx.now){el.innerHTML=`<div class="card" style="grid-column:1/-1"><div class="l">Няма данни за времето още.</div></div>`;$("stn").textContent="";$("alert").hidden=true;return}
+  const s=wx.now[R[route].wx]||{};const wave=wx.now[R[route].wave];
+  el.innerHTML=`<div class="card"><div class="l">Вятър сега</div><div class="t">${s.w!=null?bf(s.w):"–"} <span style="font-size:26px">бала</span></div><div class="l">${s.w!=null?Math.round(s.w)+" км/ч":""}${s.g!=null?", пориви "+Math.round(s.g):""}${s.dir?" · "+esc(s.dir):""}</div></div>
+  <div class="card"><div class="l">Вълни сега</div><div class="t">${wave!=null?String(wave).replace(".",","):"–"} <span style="font-size:26px">м</span></div><div class="l">височина на вълната</div></div>`;
+  const al=$("alert");if(wx.alert){al.hidden=false;al.textContent=wx.alert}else al.hidden=true;
+  $("stn").textContent=wx.station?`Метеостанция ${wx.station.name||""}: ${wx.station.text||""} (${wx.station.time||""}, meteo.gr)`:""}
+
+function renderNews(){const ul=$("news");const it=news&&news.items;if(!it||!it.length){ul.innerHTML="<li>Няма нови съобщения за фериботите.</li>";return}
+  ul.innerHTML=it.slice(0,8).map(x=>`<li><div class="d">${esc(x.date||"")} · ${esc(x.source||"")}</div>${/^https:\/\//.test(x.url||"")?`<a href="${esc(x.url)}">${esc(x.title)}</a>`:`<b>${esc(x.title)}</b>`}${x.text?`<div class="s">${esc(x.text)}</div>`:""}</li>`).join("")}
+
+function renderPrice(){const P={k:[["Човек","6 €"],["Дете 5-10 г.","3-4 €"],["Кола до 4,25 м","22 €"],["Кола над 4,25 м","27 €"]],p:[["Човек","6,50-7 €"],["Дете 5-10 г.","3,50-4 €"],["Кола до 4,25 м","22 €"],["Кола над 4,25 м","27 €"]]};$("price").innerHTML=P[route].map(([a,b])=>`<span>${a}</span><div>${b}</div>`).join("")}
+function renderUpd(){const p=[`Разписание: go-thassos.gr (часове) и ${esc(sched.src||"thassoslines.gr")} (кой ферибот, кои дни), обновено ${esc(sched.srcUpd||"")}.`];
+  if(news&&news.updated)p.push(`Новини и състояние: проверени ${esc(news.updated)}.`);
+  p.push("Вятърът и вълните се обновяват при всяко отваряне. Новините и състоянието се проверяват на всеки 2 часа от гръцки източници.");$("upd").innerHTML=p.join("<br>")}
+
+function renderAll(){renderClock();renderStatus();renderNext();renderDays();renderTable();renderWx();renderNews();renderPrice();renderUpd();
+  $("rK").setAttribute("aria-pressed",route==="k");$("rP").setAttribute("aria-pressed",route==="p")}
+
+$("rK").addEventListener("click",()=>{route="k";try{localStorage.setItem("ferry_route","k")}catch(e){}renderAll()});
+$("rP").addEventListener("click",()=>{route="p";try{localStorage.setItem("ferry_route","p")}catch(e){}renderAll()});
+$("days").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;dayOff=+b.dataset.o;renderDays();renderTable()});
+
+renderAll();
+setInterval(()=>{renderClock();renderNext();if(dayOff===0)renderTable()},30000);
+
+// Live data: wind and waves straight from Open-Meteo on every open; status, news and station data from data.json (refreshed every 2 hours from Greek sources)
+const OM="https://api.open-meteo.com/v1/forecast?latitude=40.82,40.85&longitude=24.70,24.50&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m&current=wind_speed_10m,wind_gusts_10m,wind_direction_10m&timezone=Europe%2FAthens&forecast_days=3&wind_speed_unit=kmh";
+const MM="https://marine-api.open-meteo.com/v1/marine?latitude=40.82,40.86&longitude=24.70,24.45&current=wave_height&timezone=Europe%2FAthens";
+const DIRS=["северен","североизточен","източен","югоизточен","южен","югозападен","западен","северозападен"];
+const getJ=async(u,ms=12000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal,cache:"no-store"});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}};
+async function refresh(){
+  try{const d=await getJ("data.json?t="+Date.now());status=d.status||null;news=d.news||null;
+    wx=Object.assign(wx||{},{station:d.weather&&d.weather.station,alert:d.weather&&d.weather.alert,updated:d.updated});
+    if(d.schedule&&d.schedule.k&&d.schedule.p&&d.schedule.start&&d.schedule.cycle)sched=d.schedule;
+    if(!(wx.now))wx=Object.assign(wx,{now:d.weather&&d.weather.now,hourly:d.weather&&d.weather.hourly});
+  }catch(e){}
+  try{const [f,m]=await Promise.all([getJ(OM),getJ(MM).catch(()=>null)]);
+    const ser=p=>({w:p.hourly.wind_speed_10m,g:p.hourly.wind_gusts_10m});
+    const nw=p=>({w:p.current.wind_speed_10m,g:p.current.wind_gusts_10m,dir:DIRS[Math.round(p.current.wind_direction_10m/45)%8]});
+    wx=Object.assign(wx||{},{hourly:{time:f[0].hourly.time,keramoti:ser(f[0]),prinos:ser(f[1])},
+      now:{keramoti:nw(f[0]),prinos:nw(f[1]),waveK:m?Math.round(m[0].current.wave_height*10)/10:null,waveP:m?Math.round(m[1].current.wave_height*10)/10:null},live:true});
+  }catch(e){}
+  renderAll();
+}
+refresh();setInterval(refresh,600000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+}
+</script>
+</body>
+</html>
