@@ -40,7 +40,7 @@ h2{font:800 24px/1.1 Rubik,sans-serif;margin:0 0 10px}
 </style>
 <header id="top"><div class="in">
 <svg viewBox="0 0 120 60" aria-hidden="true"><g fill="#fff"><path d="M4 34 H116 L108 50 H12 Z"/><rect x="20" y="22" width="76" height="12" rx="2"/><rect x="38" y="11" width="40" height="12" rx="2"/><rect x="62" y="2" width="7" height="10"/></g><rect x="4" y="40" width="112" height="3" fill="#c8102e"/></svg>
-<h1 id="hello">Здравейте, Алексей!</h1>
+<h1 id="hello">Здравей, Альошка!</h1>
 <div id="clk"><b id="now">--:--</b><span id="today"></span></div>
 </div></header>
 
@@ -48,6 +48,18 @@ h2{font:800 24px/1.1 Rubik,sans-serif;margin:0 0 10px}
 #app{max-width:1400px;margin:0 auto;padding:8px 10px 30px;display:grid;gap:10px}
 #colA{display:flex;flex-direction:column;gap:8px}
 #colA>*,#colC>*{flex:none}
+#go{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:92px;border:0;border-radius:10px;background:var(--sig);color:#000;font:800 44px/1 Rubik,sans-serif;letter-spacing:1px;box-shadow:0 6px 0 #b89500,0 14px 24px -14px rgba(0,0,0,.6)}
+#go svg{width:46px;height:46px}
+#go:active{transform:translateY(4px);box-shadow:0 2px 0 #b89500}
+#go.busy{background:#fff0a0}
+#say{position:fixed;inset:auto 0 0 0;z-index:9;background:var(--wine);color:#fff;padding:16px 16px 18px;box-shadow:0 -12px 30px rgba(0,0,0,.45);border-radius:14px 14px 0 0;max-height:70vh;overflow:auto}
+#say p{margin:0 auto;max-width:720px;font:700 22px/1.4 Rubik,sans-serif}
+#say .b{display:flex;gap:10px;max-width:720px;margin:14px auto 0}
+#say button{flex:1;min-height:58px;border:0;border-radius:8px;font:800 22px Rubik,sans-serif;background:#fff;color:var(--wine)}
+#say button.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 3px #fff}
+#voice{font-size:14px;color:var(--mute);line-height:1.45}
+#voice button{border:0;background:none;color:var(--wineInk);font:700 15px Rubik,sans-serif;text-decoration:underline;padding:4px 0}
+#voice .help{margin-top:6px;background:var(--paper);border-radius:8px;padding:10px 12px;color:var(--ink);font-size:16px}
 #status{display:flex;gap:10px;align-items:center;padding:8px 12px;border-left:10px solid var(--mute)}
 #status .dot{flex:none;width:18px;height:18px;border-radius:50%;background:var(--mute)}
 #status b{font:800 20px/1.15 Rubik,sans-serif}
@@ -88,6 +100,7 @@ h2{font:800 24px/1.1 Rubik,sans-serif;margin:0 0 10px}
 </style>
 <div id="app">
 <section id="colA">
+  <button id="go" aria-label="Провери и кажи на глас"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg>ПРОВЕРИ</button>
   <div id="status" class="card" role="status"><span class="dot"></span><div><b>Зареждане…</b></div></div>
   <div id="routes" class="card">
     <button id="rK" aria-pressed="true">Керамоти ⇄ Лименас</button>
@@ -162,16 +175,17 @@ details.subs summary{font:700 16px Rubik,sans-serif;color:var(--wineInk);padding
 .nh{display:flex;align-items:center;gap:10px;font:800 21px/1.1 Rubik,sans-serif;padding:10px 14px 4px}
 .nh::before{content:"";width:9px;height:24px;border-radius:2px;background:var(--wine)}
 .nh.l::before{background:var(--lfc)}
+.lh{padding:2px 2px 0}
 #stn{font-size:14px;color:var(--mute);line-height:1.4;padding:0 2px}
 </style>
 <section id="colC">
-  <div class="card"><div class="nh">Новини за фериботите</div><ul class="nl" id="news"></ul></div>
+  <div class="nh l lh">Ливърпул</div>
   <div id="recap" class="card prog"></div>
   <div class="mini" id="lfc"></div>
-  <div class="card" id="lfcBox"><div class="nh l">Новини за Ливърпул</div><ul class="nl" id="lfcnews"></ul></div>
   <div id="stn"></div>
 </section>
 </div>
+<div id="say" hidden role="dialog" aria-live="polite"><p id="sayT"></p><div class="b"><button id="again" class="alt">Пак</button><button id="stop">Спри</button></div></div>
 
 <style>
 /* Desktop: three columns, whole page fits the window; each column scrolls on its own if needed */
@@ -195,13 +209,17 @@ const DAYN=["неделя","понеделник","вторник","сряда",
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
-let route="k",dayOff=0,sched=SEED,status=null,wx=null,news=null,lfc=undefined,lfcNews=null;
+let route="k",dayOff=0,sched=SEED,dat=null,wx=null,lfc=undefined;
 try{const r=localStorage.getItem("ferry_route");if(r==="k"||r==="p")route=r}catch(e){}
 
 function gr(){const p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Athens",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{y:+p.year,m:+p.month,d:+p.day,h:+p.hour,mi:+p.minute}}
 function dayInfo(off){const n=gr();const dt=new Date(Date.UTC(n.y,n.m-1,n.d+off));return{y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate(),w:dt.getUTCDay(),ms:dt.getTime()}}
 function colFor(di){const[sy,sm,sd]=sched.start.split("-").map(Number);const diff=Math.round((di.ms-Date.UTC(sy,sm-1,sd))/864e5);return diff<0?-1:diff%sched.cycle}
-function deps(r,off){const di=dayInfo(off),c=colFor(di);const out={isl:[],main:[]};if(c<0)return out;
+function goTimes(r){const g=dat&&dat.times&&dat.times[r];if(!g||!g.isl||!g.main||!g.isl.length||!g.main.length)return null;
+  const u=i=>[...new Set(SEED[r].map(x=>x[i]).filter(t=>t&&t!=="-"))].sort().join();
+  return(u(0)===[...g.isl].sort().join()&&u(1)===[...g.main].sort().join())?null:g}
+function deps(r,off){const g=goTimes(r);if(g){const mk=t=>{const[h,mm]=t.split(":").map(Number);return{t,co:"",min:h*60+mm}};return{isl:g.isl.map(mk).sort((a,b)=>a.min-b.min),main:g.main.map(mk).sort((a,b)=>a.min-b.min)}}
+  const di=dayInfo(off),c=colFor(di);const out={isl:[],main:[]};if(c<0)return out;
   for(const row of sched[r]){const code=(row[2].split("|")[c]||"").trim();if(!code)continue;
     if(row[0]&&row[0]!=="-")out.isl.push({t:row[0],co:CO[code]||code});
     if(row[1]&&row[1]!=="-")out.main.push({t:row[1],co:CO[code]||code});}
@@ -213,13 +231,25 @@ function wxTag(r,off,min,cls){const x=windAt(r,off,min);if(!x||x.b<6)return"";re
 function inTxt(m){if(m<1)return"тръгва сега";const h=Math.floor(m/60),mm=m%60;return h?`след ${h} ч.${mm?" "+mm+" мин.":""}`:`след ${mm} мин.`}
 function nextOf(r,side){const n=gr(),nm=n.h*60+n.mi;for(let off=0;off<3;off++){for(const x of deps(r,off)[side]){if(off>0||x.min>=nm)return{...x,off,wait:off*1440+x.min-nm}}}return null}
 
-function renderGreet(){const h=gr().h;$("hello").textContent=(h>=5&&h<11?"Добро утро":h>=11&&h<18?"Добър ден":"Добър вечер")+", Алексей!"}
+function renderGreet(){const h=gr().h;$("hello").textContent=(h>=5&&h<11?"Добро утро":h>=11&&h<18?"Добър ден":"Добър вечер")+", Альошка!"}
 function renderClock(){const n=gr(),di=dayInfo(0);$("now").textContent=`${pad(n.h)}:${pad(n.mi)}`;$("today").textContent=`${DAYN[di.w]}, ${pad(di.d)}.${pad(di.m)}`}
-function renderStatus(){const el=$("status");const s=status&&status[R[route].key];
-  const head=s?({ok:"Фериботите пътуват нормално",warn:"Внимание: възможни промени",stop:"Фериботите са спрени"}[s.level]||"Няма потвърдена информация"):"Няма данни за състоянието";
-  el.className="card "+(s?({ok:"ok",warn:"warn",stop:"stop"}[s.level]||""):"");
-  el.innerHTML=`<span class="dot"></span><div><b>${head}</b><small>${s&&s.level!=="ok"?esc(s.text||"")+" ":""}${status&&status.updated?`Проверено ${esc(status.updated)}`:"Обадете се на пристанището при съмнение."}</small></div>`}
-function upcoming(r,side,n){const now=gr(),nm=now.h*60+now.mi,out=[];for(let off=0;off<2&&out.length<n;off++){for(const x of deps(r,off)[side]){if(off>0||x.min>=nm){out.push(x);if(out.length>=n)break}}}return out}
+const WEV=[[/thunder/i,"гръмотевични бури"],[/rain|flood/i,"силен дъжд"],[/wind/i,"силен вятър"],[/snow|ice/i,"сняг и поледица"],[/fog/i,"мъгла"],[/coast/i,"бурно море"],[/high.?temp/i,"жега"],[/low.?temp/i,"студ"],[/fire/i,"опасност от пожари"]];
+const LVL={Minor:"жълт",Moderate:"жълт",Severe:"оранжев",Extreme:"червен"};
+function grOf(iso){const p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Athens",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(iso)).forEach(x=>p[x.type]=x.value);return{y:+p.year,m:+p.month,d:+p.day,h:+p.hour,mi:+p.minute}}
+function dayWord(iso){const a=grOf(iso),t=dayInfo(0),u=dayInfo(1);if(a.d===t.d&&a.m===t.m)return"днес";if(a.d===u.d&&a.m===u.m)return"утре";return`на ${a.d} ${MONG[a.m-1]}`}
+const MONG=["януари","февруари","март","април","май","юни","юли","август","септември","октомври","ноември","декември"];
+function warnList(){return(dat&&dat.warnings||[]).map(w=>({t:(WEV.find(x=>x[0].test(w.event))||[0,"опасно време"])[1],l:LVL[w.severity]||"жълт",on:w.onset,ex:w.expires}))}
+function whenTxt(w){if(new Date(w.on)<=new Date())return`до ${dayWord(w.ex)} ${grOf(w.ex).h} часа`;return`${dayWord(w.on)} от ${grOf(w.on).h} часа`}
+function updTxt(){if(!dat||!dat.updated)return"";const a=grOf(dat.updated);return`${pad(a.h)}:${pad(a.mi)}`}
+function lineStatus(rk){const b=dat&&dat.ban,w=wx&&wx.now&&wx.now[R[rk].wx],v=w&&w.w!=null?bf(w.w):null;
+  if(b&&b[R[rk].key])return{level:"stop",head:"Възможна забрана за плаване",text:"В гръцките новини днес има съобщение за спрени или отменени курсове. Обадете се на пристанището."};
+  if(v!=null&&v>=8)return{level:"stop",head:"Много силен вятър",text:`${v} бала в пролива. Фериботите може да спрат.`};
+  if(b&&b.general)return{level:"warn",head:"Забрана за плаване в Егейско море",text:"Не е ясно дали засяга Тасос. Обадете се на пристанището."};
+  if(v!=null&&v>=6)return{level:"warn",head:"Силен вятър",text:`${v} бала в пролива. Възможни закъснения.`};
+  if(!dat)return{level:"",head:"Няма данни за забрани",text:"При съмнение се обадете на пристанището."};
+  return{level:"ok",head:"Няма съобщения за забрана",text:`Проверено в ${updTxt()} от гръцки източници`}}
+function renderStatus(){const el=$("status"),s=lineStatus(route);el.className="card "+s.level;el.innerHTML=`<span class="dot"></span><div><b>${s.head}</b><small>${esc(s.text)}</small></div>`}
+function upcoming(r,side,n){const now=gr(),nm=now.h*60+now.mi,out=[];for(let off=0;off<2&&out.length<n;off++){for(const x of deps(r,off)[side]){if(off>0||x.min>=nm){out.push({...x,off});if(out.length>=n)break}}}return out}
 function renderNext(){const r=R[route];
   const tk=(from,side)=>{const x=nextOf(route,side);if(!x)return`<div class="tk card"><div class="from">От <b>${from}</b></div><div class="t" style="font-size:30px">Няма курс</div></div>`;
     const day=x.off===0?"":x.off===1?"утре":"вдругиден";const th=upcoming(route,side,3).slice(1).map(y=>`<b>${y.t}</b>`).join(", ");
@@ -239,11 +269,10 @@ function renderWx(){const el=$("wxm");
   const s=wx.now[R[route].wx]||{},wave=wx.now[R[route].wave],b=s.w!=null?bf(s.w):null;
   const word=b==null?"":b<=4?"Спокойно море":b<=7?"Люлее, възможни закъснения":"Много силен вятър, може да спрат";
   el.innerHTML=`<div class="n">${b??"–"}<small>бала</small></div><div class="wd">${word}<small>${s.w!=null?"вятър "+Math.round(s.w)+" км/ч, пориви "+Math.round(s.g):""}${s.dir?", "+esc(s.dir):""}</small></div><div class="wv">${wave!=null?String(wave).replace(".",","):"–"} м<small>вълни</small></div>
-  <div class="scale">${b!=null?`<i style="left:${Math.min(b,12)/12*100}%"></i>`:""}</div>${wx.alert?`<div class="al">${esc(wx.alert)}</div>`:""}`}
-  $("stn").textContent=wx&&wx.station?`Метеостанция ${wx.station.name||""} в ${wx.station.time||""}: ${wx.station.text||""} (meteo.gr). Баловете са оценка по прогнозата. Решението за плаване е на пристанищната власт. Разписание: go-thassos.gr и thassoslines.gr.`:""}
+  <div class="scale">${b!=null?`<i style="left:${Math.min(b,12)/12*100}%"></i>`:""}</div>`}
+  const wl=warnList();if(wl.length)el.insertAdjacentHTML("beforeend",`<div class="al">${wl.map(w=>esc(w.l.charAt(0).toUpperCase()+w.l.slice(1)+" код: "+w.t+", "+whenTxt(w))).join("<br>")}</div>`)
+}
 const li=x=>`<li><div class="d">${esc(x.date||"")}${x.source?", "+esc(x.source):""}</div>${/^https:\/\//.test(x.url||"")?`<a href="${esc(x.url)}">${esc(x.title)}</a>`:`<b>${esc(x.title)}</b>`}${x.text?`<div class="s">${esc(x.text)}</div>`:""}</li>`;
-function renderNews(){const it=news&&news.items;$("news").innerHTML=it&&it.length?it.slice(0,8).map(li).join(""):"<li>Няма нови съобщения за фериботите.</li>"}
-
 const TEAM=n=>n==="Liverpool"?"Ливърпул":n;
 const COMP={"eng.1":"Висша лига","uefa.champions":"Шампионска лига"};
 const fmtD=iso=>{const p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Athens",weekday:"short",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(iso)).forEach(x=>p[x.type]=x.value);const W={Mon:"понеделник",Tue:"вторник",Wed:"сряда",Thu:"четвъртък",Fri:"петък",Sat:"събота",Sun:"неделя"};return`${W[p.weekday]||""}, ${p.day}.${p.month} в ${p.hour}:${p.minute} ч.`};
@@ -264,11 +293,10 @@ function renderLfc(){renderRecap();const h=[];const n=lfc&&lfc.next,t=lfc&&lfc.t
   if(n)h.push(`<div><div class="k">Следващ мач, ${esc(n.comp)}</div><div class="v">${esc(TEAM(n.home))} - ${esc(TEAM(n.away))}</div><div class="w">${esc(fmtD(n.date))}${n.venue?"<br>"+esc(n.venue):""}</div></div>`);
   if(t)h.push(`<div><div class="k">Висша лига</div><div class="big">${esc(t.rank)}-о</div><div class="w">място, ${esc(t.pts)} точки от ${esc(t.gp)} мача<br>${esc(t.w)} победи, ${esc(t.d)} равни, ${esc(t.l)} загуби</div></div>`);
   $("lfc").innerHTML=h.map(x=>x.replace("<div>",'<div class="card">')).join("");$("lfc").hidden=!h.length;
-  const it=lfcNews&&lfcNews.items;$("lfcnews").innerHTML=it&&it.length?it.slice(0,6).map(li).join(""):"";$("lfcBox").hidden=!(it&&it.length);
   const r=lfc&&lfc.recap,m=$("lfm");
   m.innerHTML=r?`<div class="s">${esc(TEAM(r.homeS))}<b>${esc(r.hs)}:${esc(r.as)}</b>${esc(TEAM(r.awayS))}</div><div class="x">${n?`Следващ: ${esc(TEAM(n.homeS||n.home))} - ${esc(TEAM(n.awayS||n.away))}, ${esc(fmtD(n.date))}`:esc(r.res)}</div>`:`<div class="s">Ливърпул</div><div class="x">${lfc===null?"Няма връзка с футболните данни.":"Зареждане…"}</div>`}
 
-function renderAll(){renderGreet();renderClock();renderStatus();renderNext();renderDays();renderTable();renderWx();renderNews();renderLfc();
+function renderAll(){renderGreet();renderClock();renderStatus();renderNext();renderDays();renderTable();renderWx();renderLfc();
   $("rK").setAttribute("aria-pressed",route==="k");$("rP").setAttribute("aria-pressed",route==="p")}
 $("lfm").addEventListener("click",()=>{const e=$("recap");if(e)e.scrollIntoView({behavior:"smooth",block:"start"})});
 $("rK").addEventListener("click",()=>{route="k";try{localStorage.setItem("ferry_route","k")}catch(e){}renderAll()});
@@ -282,10 +310,7 @@ const MM="https://marine-api.open-meteo.com/v1/marine?latitude=40.82,40.86&longi
 const DIRS=["северен","североизточен","източен","югоизточен","южен","югозападен","западен","северозападен"];
 const getJ=async(u,ms=12000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal,cache:"no-store"});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}};
 async function refresh(){
-  try{const d=await getJ("data.json?t="+Date.now());status=d.status||null;news=d.news||null;lfcNews=d.liverpool||null;
-    wx=Object.assign(wx||{},{station:d.weather&&d.weather.station,alert:d.weather&&d.weather.alert});
-    if(d.schedule&&d.schedule.k&&d.schedule.p&&d.schedule.start&&d.schedule.cycle)sched=d.schedule;
-    if(!wx.live&&d.weather){wx.now=d.weather.now;wx.hourly=d.weather.hourly}}catch(e){}
+  try{dat=await getJ("data.json?t="+Date.now())}catch(e){}
   try{const[f,m]=await Promise.all([getJ(OM),getJ(MM).catch(()=>null)]);
     const ser=p=>({w:p.hourly.wind_speed_10m,g:p.hourly.wind_gusts_10m});
     const nw=p=>({w:p.current.wind_speed_10m,g:p.current.wind_gusts_10m,dir:DIRS[Math.round(p.current.wind_direction_10m/45)%8]});
@@ -318,6 +343,70 @@ async function loadLfc(){try{
       const bh=bt.find(t=>t.team.id===hid),ba=bt.find(t=>t.team.id!==hid);if(bh&&ba)r.stats={h:sv(bh),a:sv(ba)}}catch(e){}
     o.recap=r}
   lfc=(o.next||o.table||o.recap)?o:null}catch(e){lfc=null}renderLfc()}
+/* ---------- ПРОВЕРИ: check everything, then speak in Bulgarian ---------- */
+const BGTEAM=[["Liverpool","Ливърпул"],["Tottenham","Тотнъм"],["Spurs","Тотнъм"],["Manchester City","Манчестър Сити"],["Man City","Манчестър Сити"],["Manchester United","Манчестър Юнайтед"],["Man United","Манчестър Юнайтед"],["Arsenal","Арсенал"],["Chelsea","Челси"],["Aston Villa","Астън Вила"],["Newcastle","Нюкасъл"],["Everton","Евертън"],["West Ham","Уест Хем"],["Wolverhampton","Уулвърхемптън"],["Wolves","Уулвърхемптън"],["Crystal Palace","Кристъл Палас"],["Brighton","Брайтън"],["Brentford","Брентфорд"],["Fulham","Фулъм"],["Bournemouth","Борнемут"],["Nottingham","Нотингам Форест"],["Leeds","Лийдс"],["Burnley","Бърнли"],["Sunderland","Съндърланд"],["Hull","Хъл Сити"],["Coventry","Ковънтри"],["Ipswich","Ипсуич"],["Leicester","Лестър"],["Southampton","Саутхемптън"],["Middlesbrough","Мидълзбро"],["Sheffield","Шефилд Юнайтед"],["Norwich","Норич"],["Real Madrid","Реал Мадрид"],["Barcelona","Барселона"],["Atletico","Атлетико Мадрид"],["Bayern","Байерн Мюнхен"],["Dortmund","Борусия Дортмунд"],["Leverkusen","Байер Леверкузен"],["Paris","Пари Сен Жермен"],["PSG","Пари Сен Жермен"],["Inter","Интер"],["Milan","Милан"],["Juventus","Ювентус"],["Napoli","Наполи"],["Porto","Порто"],["Benfica","Бенфика"],["Sporting","Спортинг"],["Brugge","Брюж"],["Ajax","Аякс"],["PSV","ПСВ Айндховен"],["Galatasaray","Галатасарай"],["Celtic","Селтик"],["Monaco","Монако"],["Marseille","Марсилия"],["Ludogorets","Лудогорец"]];
+const BGPL={"Gakpo":"Гакпо","Wirtz":"Вирц","Isak":"Исак","Szoboszlai":"Собослай","Kerkez":"Керкез","Salah":"Салах","Mac Allister":"Мак Алистър","Gravenberch":"Гравенберх","van Dijk":"ван Дайк","Ekitike":"Екитике","Frimpong":"Фримпонг","Jones":"Джоунс","Chiesa":"Киеза","Ngumoha":"Нгумоха","Barcola":"Баркола","Araujo":"Араухо","Jacquet":"Жаке","Alisson":"Алисон","Konate":"Конате","Gomez":"Гомес","Robertson":"Робъртсън","Bradley":"Брадли","Elliott":"Елиът","McConnell":"Макконъл","Munoz":"Муньос","Mamardashvili":"Мамардашвили","Leoni":"Леони","Endo":"Ендо","Diaz":"Диас","Nunez":"Нунес"};
+function tr(str){const s=str.normalize("NFD").replace(/[\u0300-\u036f]/g,""),low=s.toLowerCase();
+  const D=[["sch","ш"],["sh","ш"],["ch","ч"],["zh","ж"],["ts","ц"],["tz","ц"],["ya","я"],["yu","ю"],["ph","ф"],["th","т"],["oo","у"],["ee","и"],["ck","к"],["ou","у"],["kh","х"],["ll","л"],["ss","с"],["tt","т"],["nn","н"],["mm","м"],["rr","р"],["ff","ф"],["pp","п"],["dd","д"],["bb","б"],["gg","г"],["zz","ц"]];
+  const S={a:"а",b:"б",c:"к",d:"д",e:"е",f:"ф",g:"г",h:"х",i:"и",j:"дж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"к",r:"р",s:"с",t:"т",u:"у",v:"в",w:"у",x:"кс",y:"и",z:"з"};
+  let out="",i=0;while(i<s.length){let piece,len=1;const hit=D.find(([a])=>low.startsWith(a,i));
+    if(hit){piece=hit[1];len=hit[0].length}else{const ch=low[i];piece=S[ch]!==undefined?S[ch]:s[i];if(ch==="c"&&/[eiy]/.test(low[i+1]||""))piece="с"}
+    if(s[i]!==low[i])piece=piece.charAt(0).toUpperCase()+piece.slice(1);out+=piece;i+=len}return out}
+const BGT=n=>{const f=BGTEAM.find(([k])=>n&&n.includes(k));return f?f[1]:tr(n||"")};
+const BGP=n=>{const plain=(n||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"");const k=Object.keys(BGPL).find(k=>plain.endsWith(k));if(k){const first=plain.slice(0,plain.length-k.length).trim();return(first?tr(first)+" ":"")+BGPL[k]}return tr(n||"")};
+const W_DAY=["неделя","понеделник","вторник","сряда","четвъртък","петък","събота"];
+function sayTime(t){const[h,m]=t.split(":").map(Number);return m?`${h} и ${m}`:`${h} часа`}
+function sayWait(m){if(m<1)return"тръгва сега";const h=Math.floor(m/60),mm=m%60,H=h===1?"1 час":`${h} часа`,M=mm===1?"1 минута":`${mm} минути`;return h?(mm?`след ${H} и ${M}`:`след ${H}`):`след ${M}`}
+function sayFerry(rk,side){const r=R[rk],from=side==="main"?r.main:r.isl,to=side==="main"?r.isl:r.main,x=nextOf(rk,side);
+  if(!x)return`Няма фериботи от ${from} в разписанието.`;
+  let s=x.off===0?`Следващият ферибот от ${from} за ${to} е в ${sayTime(x.t)}, ${sayWait(x.wait)}.`:`Днес няма повече фериботи от ${from}. Първият ${x.off===1?"утре":"вдругиден"} е в ${sayTime(x.t)}.`;
+  const after=upcoming(rk,side,2)[1];if(after)s+=` След него има ${after.off>x.off?"утре ":""}в ${sayTime(after.t)}.`;return s}
+function sayWind(rk){const w=wx&&wx.now&&wx.now[R[rk].wx];if(!w||w.w==null)return"Няма данни за вятъра в момента.";
+  const b=bf(w.w),v=wx.now[R[rk].wave];let s=`Вятърът в пролива е ${b} ${b===1?"бал":"бала"}, с пориви до ${Math.round(w.g)} километра в час.`;
+  if(v!=null){const cm=Math.round(v*100);if(cm<100)s+=` Вълните са около ${Math.max(10,Math.round(cm/10)*10)} сантиметра.`;else{const m=Math.floor(v),rest=Math.round((v-m)*10)*10;s+=` Вълните са около ${m===1?"1 метър":m+" метра"}${rest?" и "+rest+" сантиметра":""}.`}}
+  s+=b<=4?" Морето е спокойно.":b<=7?" Ще люлее, възможни са закъснения.":" Вятърът е много силен, фериботите може да спрат.";return s}
+function sayBan(rk){const b=dat&&dat.ban;if(!b)return"";
+  if(b[R[rk].key])return`Внимание! В гръцките новини днес има съобщение за спрени или отменени фериботи по линията ${R[rk].main}, ${R[rk].isl}. Обади се на пристанището, преди да тръгнеш.`;
+  if(b.general)return"Внимание! В гръцките новини днес се говори за забрана за плаване в Егейско море. Не е ясно дали засяга Тасос. По-добре се обади на пристанището.";return""}
+function sayWarn(){const l=warnList();if(!l.length)return"";return"Внимание, метеорологично предупреждение за района на Кавала и Тасос: "+l.map(w=>`${w.l} код за ${w.t}, ${whenTxt(w)}`).join("; ")+"."}
+function sayDate(iso){const a=grOf(iso),d=new Date(iso),wd=W_DAY[new Date(Date.UTC(a.y,a.m-1,a.d)).getUTCDay()],dw=dayWord(iso);
+  return`${dw==="днес"?"днес":dw==="утре"?"утре":"в "+wd+", "+a.d+" "+MONG[a.m-1]}, от ${a.mi?a.h+" и "+a.mi:a.h+" часа"}`}
+function sayLfc(){if(!lfc)return"";let s="";const r=lfc.recap,n=lfc.next;
+  if(r){const home=r.home==="Liverpool",opp=BGT(home?r.away:r.home),lv=+(home?r.hs:r.as),op=+(home?r.as:r.hs);
+    s+=(lv>op?`Ливърпул победи ${opp} с ${lv} на ${op}`:lv<op?`Ливърпул загуби от ${opp} с ${lv} на ${op}`:`Ливърпул завърши ${lv} на ${op} срещу ${opp}`)+`, ${home?"у дома":"като гост"}${r.comp==="Шампионска лига"?", в Шампионската лига":""}.`;
+    const sc={};r.events.filter(e=>e.k==="goal"&&e.team==="Liverpool"&&e.note!=="автогол").forEach(e=>sc[e.p]=(sc[e.p]||0)+1);
+    const names=Object.entries(sc).map(([p,c])=>BGP(p)+(c===2?" два пъти":c===3?" три пъти":c>3?" "+c+" пъти":""));
+    if(names.length)s+=` ${Object.values(sc).reduce((a,b)=>a+b,0)===1?"Гола вкара":"Головете вкара"} ${names.join(", ").replace(/, ([^,]*)$/," и $1")}.`}
+  if(n){const home=n.home==="Liverpool";s+=` Следващият мач е ${sayDate(n.date)}, срещу ${BGT(home?n.away:n.home)}, ${home?"у дома":"като гост"}.`}
+  return s.trim()}
+const PORTS={k_main:[40.8588,24.7029],k_isl:[40.7826,24.7100],p_main:[40.9347,24.4069],p_isl:[40.7589,24.5769]};
+function km(a,b,c,d){const r=x=>x*Math.PI/180,R6=6371,dl=r(c-a),dn=r(d-b),h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R6*Math.asin(Math.sqrt(h))}
+function plan(pos){if(!pos)return[["k","main"],["k","isl"]];let best=null;
+  for(const[k,[la,lo]]of Object.entries(PORTS)){const d=km(pos.coords.latitude,pos.coords.longitude,la,lo);if(!best||d<best.d)best={k,d}}
+  if(best.d>40)return[["k","main"],["k","isl"]];if(best.k==="p_main")return[["p","main"],["k","main"]];const[r,side]=best.k.split("_");return[[r,side]]}
+const getPos=()=>new Promise(res=>{if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>res(p),()=>res(null),{timeout:7000,maximumAge:600000,enableHighAccuracy:false})});
+const tmo=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
+let VOICE=null,lastText="";
+function pickVoice(){try{const vs=speechSynthesis.getVoices();VOICE=vs.find(v=>/^bg/i.test(v.lang))||null}catch(e){}renderVoice();return VOICE}
+function speak(text){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();
+  const parts=text.match(/[^.!?;]+[.!?;]*/g)||[text];
+  parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang="bg-BG";if(VOICE)u.voice=VOICE;u.rate=.92;u.pitch=.95;speechSynthesis.speak(u)})}
+function showSay(t){$("sayT").textContent=t;$("say").hidden=false}
+function renderVoice(){const el=$("stn");if(!el)return;const has=!!VOICE,known=("speechSynthesis" in window)&&speechSynthesis.getVoices().length>0;
+  el.innerHTML=`<div id="voice"><button id="vt">Пробвай гласа</button>${known&&!has?`<div class="help"><b>Телефонът няма български глас.</b> Отворете Настройки → Общо управление → Изход от текст към говор. Изберете за двигател „Услуги за говор от Google“, натиснете зъбното колело до него → Инсталиране на гласови данни → Български. После затворете и отворете приложението. (Имената може леко да се различават.)</div>`:""}<div style="margin-top:6px">Баловете са оценка по прогнозата. Забраните се търсят автоматично в гръцките новини всеки час. Решението за плаване е на пристанищната власт.</div></div>`;
+  $("vt").onclick=()=>{speak("Здравей, Альошка. Така ще звучи гласът.");}}
+async function check(){const b=$("go");b.classList.add("busy");b.lastChild.textContent="ПРОВЕРЯВАМ…";
+  speak("Момент, проверявам.");
+  const[pos]=await Promise.all([getPos(),tmo(refresh(),9000),tmo(loadLfc(),9000)]);
+  const p=plan(pos);route=p[0][0];try{localStorage.setItem("ferry_route",route)}catch(e){}renderAll();
+  const out=["Здравей, Альошка."];const bans=new Set();p.forEach(([r])=>{const x=sayBan(r);if(x&&!bans.has(x)){bans.add(x);out.push(x)}});
+  p.forEach(([r,side])=>out.push(sayFerry(r,side)));out.push(sayWind(p[0][0]));const w=sayWarn();if(w)out.push(w);const l=sayLfc();if(l)out.push(l);out.push("Приятен път!");
+  lastText=out.join(" ");showSay(lastText);speak(lastText);b.classList.remove("busy");b.lastChild.textContent="ПРОВЕРИ"}
+$("go").addEventListener("click",check);
+$("again").addEventListener("click",()=>speak(lastText));
+$("stop").addEventListener("click",()=>{try{speechSynthesis.cancel()}catch(e){}$("say").hidden=true});
+try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}pickVoice();
+
 refresh();loadLfc();setInterval(()=>{refresh();loadLfc()},600000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){refresh();loadLfc()}});
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
