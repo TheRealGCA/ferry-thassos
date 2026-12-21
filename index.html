@@ -236,7 +236,7 @@ function renderClock(){const n=gr(),di=dayInfo(0);$("now").textContent=`${pad(n.
 const WEV=[[/thunder/i,"гръмотевични бури"],[/rain|flood/i,"силен дъжд"],[/wind/i,"силен вятър"],[/snow|ice/i,"сняг и поледица"],[/fog/i,"мъгла"],[/coast/i,"бурно море"],[/high.?temp/i,"жега"],[/low.?temp/i,"студ"],[/fire/i,"опасност от пожари"]];
 const LVL={Minor:"жълт",Moderate:"жълт",Severe:"оранжев",Extreme:"червен"};
 function grOf(iso){const p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Athens",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date(iso)).forEach(x=>p[x.type]=x.value);return{y:+p.year,m:+p.month,d:+p.day,h:+p.hour,mi:+p.minute}}
-function dayWord(iso){const a=grOf(iso),t=dayInfo(0),u=dayInfo(1);if(a.d===t.d&&a.m===t.m)return"днес";if(a.d===u.d&&a.m===u.m)return"утре";return`на ${a.d} ${MONG[a.m-1]}`}
+function dayWord(iso){const a=grOf(iso),t=dayInfo(0),u=dayInfo(1);if(a.d===t.d&&a.m===t.m)return"днес";if(a.d===u.d&&a.m===u.m)return"утре";return`на ${NO(a.d)} ${MONG[a.m-1]}`}
 const MONG=["януари","февруари","март","април","май","юни","юли","август","септември","октомври","ноември","декември"];
 function warnList(){return(dat&&dat.warnings||[]).map(w=>({t:(WEV.find(x=>x[0].test(w.event))||[0,"опасно време"])[1],l:LVL[w.severity]||"жълт",on:w.onset,ex:w.expires}))}
 function whenTxt(w){if(new Date(w.on)<=new Date())return`до ${dayWord(w.ex)} ${grOf(w.ex).h} часа`;return`${dayWord(w.on)} от ${grOf(w.on).h} часа`}
@@ -343,6 +343,18 @@ async function loadLfc(){try{
       const bh=bt.find(t=>t.team.id===hid),ba=bt.find(t=>t.team.id!==hid);if(bh&&ba)r.stats={h:sv(bh),a:sv(ba)}}catch(e){}
     o.recap=r}
   lfc=(o.next||o.table||o.recap)?o:null}catch(e){lfc=null}renderLfc()}
+/* Bulgarian number words, so no voice reads digits in English */
+let WORDS=false;
+const U0={m:["нула","един","два","три","четири","пет","шест","седем","осем","девет"],f:["нула","една","две","три","четири","пет","шест","седем","осем","девет"],n:["нула","едно","две","три","четири","пет","шест","седем","осем","девет"]};
+const TEENS=["десет","единадесет","дванадесет","тринадесет","четиринадесет","петнадесет","шестнадесет","седемнадесет","осемнадесет","деветнадесет"];
+const TENS=["","","двадесет","тридесет","четиридесет","петдесет","шестдесет","седемдесет","осемдесет","деветдесет"];
+const HUND=["","сто","двеста","триста","четиристотин","петстотин"];
+function w99(n,g){if(n<10)return U0[g][n];if(n<20)return TEENS[n-10];const t=Math.floor(n/10),u=n%10;return TENS[t]+(u?" и "+U0[g][u]:"")}
+function bgNum(n,g="m"){n=Math.round(n);if(n<0)return"минус "+bgNum(-n,g);if(n<100)return w99(n,g);const h=Math.floor(n/100),r=n%100;if(h>5)return String(n);if(!r)return HUND[h];return HUND[h]+((r<20||r%10===0)?" и ":" ")+w99(r,g)}
+const ORD=["","първи","втори","трети","четвърти","пети","шести","седми","осми","девети","десети","единадесети","дванадесети","тринадесети","четиринадесети","петнадесети","шестнадесети","седемнадесети","осемнадесети","деветнадесети","двадесети"];
+function bgOrd(n){if(n<=20)return ORD[n];if(n===30)return"тридесети";const t=Math.floor(n/10),u=n%10;return TENS[t]+" и "+ORD[u]}
+const N=(n,g="m")=>WORDS?bgNum(n,g):String(Math.round(n));
+const NO=n=>WORDS?bgOrd(n):String(n);
 /* ---------- ПРОВЕРИ: check everything, then speak in Bulgarian ---------- */
 const BGTEAM=[["Liverpool","Ливърпул"],["Tottenham","Тотнъм"],["Spurs","Тотнъм"],["Manchester City","Манчестър Сити"],["Man City","Манчестър Сити"],["Manchester United","Манчестър Юнайтед"],["Man United","Манчестър Юнайтед"],["Arsenal","Арсенал"],["Chelsea","Челси"],["Aston Villa","Астън Вила"],["Newcastle","Нюкасъл"],["Everton","Евертън"],["West Ham","Уест Хем"],["Wolverhampton","Уулвърхемптън"],["Wolves","Уулвърхемптън"],["Crystal Palace","Кристъл Палас"],["Brighton","Брайтън"],["Brentford","Брентфорд"],["Fulham","Фулъм"],["Bournemouth","Борнемут"],["Nottingham","Нотингам Форест"],["Leeds","Лийдс"],["Burnley","Бърнли"],["Sunderland","Съндърланд"],["Hull","Хъл Сити"],["Coventry","Ковънтри"],["Ipswich","Ипсуич"],["Leicester","Лестър"],["Southampton","Саутхемптън"],["Middlesbrough","Мидълзбро"],["Sheffield","Шефилд Юнайтед"],["Norwich","Норич"],["Real Madrid","Реал Мадрид"],["Barcelona","Барселона"],["Atletico","Атлетико Мадрид"],["Bayern","Байерн Мюнхен"],["Dortmund","Борусия Дортмунд"],["Leverkusen","Байер Леверкузен"],["Paris","Пари Сен Жермен"],["PSG","Пари Сен Жермен"],["Inter","Интер"],["Milan","Милан"],["Juventus","Ювентус"],["Napoli","Наполи"],["Porto","Порто"],["Benfica","Бенфика"],["Sporting","Спортинг"],["Brugge","Брюж"],["Ajax","Аякс"],["PSV","ПСВ Айндховен"],["Galatasaray","Галатасарай"],["Celtic","Селтик"],["Monaco","Монако"],["Marseille","Марсилия"],["Ludogorets","Лудогорец"]];
 const BGPL={"Gakpo":"Гакпо","Wirtz":"Вирц","Isak":"Исак","Szoboszlai":"Собослай","Kerkez":"Керкез","Salah":"Салах","Mac Allister":"Мак Алистър","Gravenberch":"Гравенберх","van Dijk":"ван Дайк","Ekitike":"Екитике","Frimpong":"Фримпонг","Jones":"Джоунс","Chiesa":"Киеза","Ngumoha":"Нгумоха","Barcola":"Баркола","Araujo":"Араухо","Jacquet":"Жаке","Alisson":"Алисон","Konate":"Конате","Gomez":"Гомес","Robertson":"Робъртсън","Bradley":"Брадли","Elliott":"Елиът","McConnell":"Макконъл","Munoz":"Муньос","Mamardashvili":"Мамардашвили","Leoni":"Леони","Endo":"Ендо","Diaz":"Диас","Nunez":"Нунес"};
@@ -355,27 +367,28 @@ function tr(str){const s=str.normalize("NFD").replace(/[\u0300-\u036f]/g,""),low
 const BGT=n=>{const f=BGTEAM.find(([k])=>n&&n.includes(k));return f?f[1]:tr(n||"")};
 const BGP=n=>{const plain=(n||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"");const k=Object.keys(BGPL).find(k=>plain.endsWith(k));if(k){const first=plain.slice(0,plain.length-k.length).trim();return(first?tr(first)+" ":"")+BGPL[k]}return tr(n||"")};
 const W_DAY=["неделя","понеделник","вторник","сряда","четвъртък","петък","събота"];
-function sayTime(t){const[h,m]=t.split(":").map(Number);return m?`${h} и ${m}`:`${h} часа`}
-function sayWait(m){if(m<1)return"тръгва сега";const h=Math.floor(m/60),mm=m%60,H=h===1?"1 час":`${h} часа`,M=mm===1?"1 минута":`${mm} минути`;return h?(mm?`след ${H} и ${M}`:`след ${H}`):`след ${M}`}
+function sayTime(t){const[h,m]=t.split(":").map(Number);return m?`${N(h)} и ${N(m,"f")}`:`${N(h)} часа`}
+function sayWait(m){if(m<1)return"тръгва сега";const h=Math.floor(m/60),mm=m%60,H=h===1?(WORDS?"един час":"1 час"):`${N(h)} часа`,M=mm===1?(WORDS?"една минута":"1 минута"):`${N(mm,"f")} минути`;return h?(mm?`след ${H} и ${M}`:`след ${H}`):`след ${M}`}
 function sayFerry(rk,side){const r=R[rk],from=side==="main"?r.main:r.isl,to=side==="main"?r.isl:r.main,x=nextOf(rk,side);
   if(!x)return`Няма фериботи от ${from} в разписанието.`;
   let s=x.off===0?`Следващият ферибот от ${from} за ${to} е в ${sayTime(x.t)}, ${sayWait(x.wait)}.`:`Днес няма повече фериботи от ${from}. Първият ${x.off===1?"утре":"вдругиден"} е в ${sayTime(x.t)}.`;
   const after=upcoming(rk,side,2)[1];if(after)s+=` След него има ${after.off>x.off?"утре ":""}в ${sayTime(after.t)}.`;return s}
 function sayWind(rk){const w=wx&&wx.now&&wx.now[R[rk].wx];if(!w||w.w==null)return"Няма данни за вятъра в момента.";
-  const b=bf(w.w),v=wx.now[R[rk].wave];let s=`Вятърът в пролива е ${b} ${b===1?"бал":"бала"}, с пориви до ${Math.round(w.g)} километра в час.`;
-  if(v!=null){const cm=Math.round(v*100);if(cm<100)s+=` Вълните са около ${Math.max(10,Math.round(cm/10)*10)} сантиметра.`;else{const m=Math.floor(v),rest=Math.round((v-m)*10)*10;s+=` Вълните са около ${m===1?"1 метър":m+" метра"}${rest?" и "+rest+" сантиметра":""}.`}}
+  const b=bf(w.w),v=wx.now[R[rk].wave];let s=`Вятърът в пролива е ${N(b)} ${b===1?"бал":"бала"}, с пориви до ${N(w.g)} километра в час.`;
+  if(v!=null){const cm=Math.round(v*100);if(cm<100)s+=` Вълните са около ${N(Math.max(10,Math.round(cm/10)*10))} сантиметра.`;else{const m=Math.floor(v),rest=Math.round((v-m)*10)*10;s+=` Вълните са около ${m===1?(WORDS?"един метър":"1 метър"):N(m)+" метра"}${rest?" и "+N(rest)+" сантиметра":""}.`}}
   s+=b<=4?" Морето е спокойно.":b<=7?" Ще люлее, възможни са закъснения.":" Вятърът е много силен, фериботите може да спрат.";return s}
 function sayBan(rk){const b=dat&&dat.ban;if(!b)return"";
   if(b[R[rk].key])return`Внимание! В гръцките новини днес има съобщение за спрени или отменени фериботи по линията ${R[rk].main}, ${R[rk].isl}. Обади се на пристанището, преди да тръгнеш.`;
   if(b.general)return"Внимание! В гръцките новини днес се говори за забрана за плаване в Егейско море. Не е ясно дали засяга Тасос. По-добре се обади на пристанището.";return""}
-function sayWarn(){const l=warnList();if(!l.length)return"";return"Внимание, метеорологично предупреждение за района на Кавала и Тасос: "+l.map(w=>`${w.l} код за ${w.t}, ${whenTxt(w)}`).join("; ")+"."}
+function sayWhen(w){if(new Date(w.on)<=new Date())return`до ${dayWord(w.ex)} ${N(grOf(w.ex).h)} часа`;return`${dayWord(w.on)} от ${N(grOf(w.on).h)} часа`}
+function sayWarn(){const l=warnList();if(!l.length)return"";return"Внимание, метеорологично предупреждение за района на Кавала и Тасос: "+l.map(w=>`${w.l} код за ${w.t}, ${sayWhen(w)}`).join("; ")+"."}
 function sayDate(iso){const a=grOf(iso),d=new Date(iso),wd=W_DAY[new Date(Date.UTC(a.y,a.m-1,a.d)).getUTCDay()],dw=dayWord(iso);
-  return`${dw==="днес"?"днес":dw==="утре"?"утре":"в "+wd+", "+a.d+" "+MONG[a.m-1]}, от ${a.mi?a.h+" и "+a.mi:a.h+" часа"}`}
+  return`${dw==="днес"?"днес":dw==="утре"?"утре":"в "+wd+", "+NO(a.d)+" "+MONG[a.m-1]}, от ${a.mi?N(a.h)+" и "+N(a.mi,"f"):N(a.h)+" часа"}`}
 function sayLfc(){if(!lfc)return"";let s="";const r=lfc.recap,n=lfc.next;
   if(r){const home=r.home==="Liverpool",opp=BGT(home?r.away:r.home),lv=+(home?r.hs:r.as),op=+(home?r.as:r.hs);
-    s+=(lv>op?`Ливърпул победи ${opp} с ${lv} на ${op}`:lv<op?`Ливърпул загуби от ${opp} с ${lv} на ${op}`:`Ливърпул завърши ${lv} на ${op} срещу ${opp}`)+`, ${home?"у дома":"като гост"}${r.comp==="Шампионска лига"?", в Шампионската лига":""}.`;
+    const sc2=`${N(lv,"n")} на ${N(op,"n")}`;s+=(lv>op?`Ливърпул победи ${opp} с ${sc2}`:lv<op?`Ливърпул загуби от ${opp} с ${sc2}`:`Ливърпул завърши ${sc2} срещу ${opp}`)+`, ${home?"у дома":"като гост"}${r.comp==="Шампионска лига"?", в Шампионската лига":""}.`;
     const sc={};r.events.filter(e=>e.k==="goal"&&e.team==="Liverpool"&&e.note!=="автогол").forEach(e=>sc[e.p]=(sc[e.p]||0)+1);
-    const names=Object.entries(sc).map(([p,c])=>BGP(p)+(c===2?" два пъти":c===3?" три пъти":c>3?" "+c+" пъти":""));
+    const names=Object.entries(sc).map(([p,c])=>BGP(p)+(c===2?" два пъти":c===3?" три пъти":c>3?" "+N(c)+" пъти":""));
     if(names.length)s+=` ${Object.values(sc).reduce((a,b)=>a+b,0)===1?"Гола вкара":"Головете вкара"} ${names.join(", ").replace(/, ([^,]*)$/," и $1")}.`}
   if(n){const home=n.home==="Liverpool";s+=` Следващият мач е ${sayDate(n.date)}, срещу ${BGT(home?n.away:n.home)}, ${home?"у дома":"като гост"}.`}
   return s.trim()}
@@ -387,21 +400,21 @@ function plan(pos){if(!pos)return[["k","main"],["k","isl"]];let best=null;
 const getPos=()=>new Promise(res=>{if(!navigator.geolocation)return res(null);navigator.geolocation.getCurrentPosition(p=>res(p),()=>res(null),{timeout:7000,maximumAge:600000,enableHighAccuracy:false})});
 const tmo=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
 let VOICE=null,lastText="";
-function pickVoice(){try{const vs=speechSynthesis.getVoices();VOICE=vs.find(v=>/^bg/i.test(v.lang))||null}catch(e){}renderVoice();return VOICE}
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^bg/i.test(v.lang));VOICE=vs.find(v=>/google/i.test(v.name))||vs.find(v=>!v.localService)||vs[0]||null}catch(e){}renderVoice();return VOICE}
 function speak(text){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();
   const parts=text.match(/[^.!?;]+[.!?;]*/g)||[text];
-  parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang="bg-BG";if(VOICE)u.voice=VOICE;u.rate=.92;u.pitch=.95;speechSynthesis.speak(u)})}
+  parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang="bg-BG";if(VOICE)u.voice=VOICE;u.rate=.95;u.pitch=1;speechSynthesis.speak(u)})}
 function showSay(t){$("sayT").textContent=t;$("say").hidden=false}
 function renderVoice(){const el=$("stn");if(!el)return;const has=!!VOICE,known=("speechSynthesis" in window)&&speechSynthesis.getVoices().length>0;
-  el.innerHTML=`<div id="voice"><button id="vt">Пробвай гласа</button>${known&&!has?`<div class="help"><b>Телефонът няма български глас.</b> Отворете Настройки → Общо управление → Изход от текст към говор. Изберете за двигател „Услуги за говор от Google“, натиснете зъбното колело до него → Инсталиране на гласови данни → Български. После затворете и отворете приложението. (Имената може леко да се различават.)</div>`:""}<div style="margin-top:6px">Баловете са оценка по прогнозата. Забраните се търсят автоматично в гръцките новини всеки час. Решението за плаване е на пристанищната власт.</div></div>`;
-  $("vt").onclick=()=>{speak("Здравей, Альошка. Така ще звучи гласът.");}}
+  el.innerHTML=`<div id="voice"><button id="vt">Пробвай гласа</button> ${has?`<span>Глас: ${esc(VOICE.name)}</span>`:""}${known&&!has?`<div class="help"><b>Телефонът няма български глас.</b> Отворете Настройки → Общо управление → Изход от текст към говор. Изберете за двигател „Услуги за говор от Google“, натиснете зъбното колело до него → Инсталиране на гласови данни → Български. После затворете и отворете приложението. (Имената може леко да се различават.)</div>`:""}<div style="margin-top:6px">Баловете са оценка по прогнозата. Забраните се търсят автоматично в гръцките новини всеки час. Решението за плаване е на пристанищната власт.</div></div>`;
+  $("vt").onclick=()=>{speak("Здравей, Альошка. Фериботът от Керамоти тръгва в седемнадесет и тридесет. Вятърът е два бала.");}}
 async function check(){const b=$("go");b.classList.add("busy");b.lastChild.textContent="ПРОВЕРЯВАМ…";
   speak("Момент, проверявам.");
   const[pos]=await Promise.all([getPos(),tmo(refresh(),9000),tmo(loadLfc(),9000)]);
   const p=plan(pos);route=p[0][0];try{localStorage.setItem("ferry_route",route)}catch(e){}renderAll();
-  const out=["Здравей, Альошка."];const bans=new Set();p.forEach(([r])=>{const x=sayBan(r);if(x&&!bans.has(x)){bans.add(x);out.push(x)}});
-  p.forEach(([r,side])=>out.push(sayFerry(r,side)));out.push(sayWind(p[0][0]));const w=sayWarn();if(w)out.push(w);const l=sayLfc();if(l)out.push(l);out.push("Приятен път!");
-  lastText=out.join(" ");showSay(lastText);speak(lastText);b.classList.remove("busy");b.lastChild.textContent="ПРОВЕРИ"}
+  const compose=words=>{WORDS=words;const out=["Здравей, Альошка."];const bans=new Set();p.forEach(([r])=>{const x=sayBan(r);if(x&&!bans.has(x)){bans.add(x);out.push(x)}});
+    p.forEach(([r,side])=>out.push(sayFerry(r,side)));out.push(sayWind(p[0][0]));const w=sayWarn();if(w)out.push(w);const l=sayLfc();if(l)out.push(l);out.push("Приятен път!");WORDS=false;return out.join(" ")};
+  const shown=compose(false);lastText=compose(true);showSay(shown);speak(lastText);b.classList.remove("busy");b.lastChild.textContent="ПРОВЕРИ"}
 $("go").addEventListener("click",check);
 $("again").addEventListener("click",()=>speak(lastText));
 $("stop").addEventListener("click",()=>{try{speechSynthesis.cancel()}catch(e){}$("say").hidden=true});
