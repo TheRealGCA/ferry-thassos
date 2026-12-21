@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проба на ударенията</title>
+<style>
+body{margin:0;background:#f7f1f0;color:#170507;font:18px/1.4 system-ui,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:12px}
+h1{font-size:24px;margin:8px 0}
+.w{background:#fff;border-radius:10px;padding:10px 12px;margin:12px 0;box-shadow:0 4px 12px -8px rgba(0,0,0,.4)}
+.w h2{font-size:20px;margin:0 0 8px;color:#7d1a24}
+.r{display:grid;grid-template-columns:2.2em 1fr;gap:8px;align-items:center;margin:6px 0}
+.r b{font-size:22px;color:#7d1a24;text-align:center}
+.r button{min-height:48px;border:2px solid #7d1a24;border-radius:8px;background:#fff;font:600 18px system-ui;text-align:left;padding:6px 10px;color:#170507}
+#v{font-size:14px;color:#555}
+</style>
+</head>
+<body>
+<main>
+<h1>Проба на ударенията</h1>
+<p>Натиснете всеки вариант и запишете буквата на този, който звучи правилно (например „часа: В, здравейте: Г").</p>
+<p id="v"></p>
+<div id="list"></div>
+</main>
+<script>
+{
+const A="\u0301"; // combining acute accent after the stressed vowel
+const W=[
+ ["17 часа","седемнадесет часа",["седемнадесет ча"+A+"са","седемнадесет чАса","седемнадесет ча-са","седемнадесет ча`са","седемнадесет ч'аса"]],
+ ["Здравейте","Здравейте",["Здраве"+A+"йте","ЗдравЕйте","Здра-ве-йте","Здраве`йте","Здрав'ейте"]],
+ ["Лименас","Лименас",["Лиме"+A+"нас","ЛимЕнас","Ли-ме-нас","Лиме`нас","Лим'енас"]],
+ ["Керамоти","Керамоти",["Керамоти"+A,"КерамотИ","Ке-ра-мо-ти","Керамоти`","Керамот'и"]],
+ ["минути","след двадесет минути",["след двадесет мину"+A+"ти","след двадесет минУти","след двадесет ми-ну-ти","след двадесет мину`ти","след двадесет мин'ути"]],
+];
+const L=["А","Б","В","Г","Д","Е"];
+let VOICE=null;
+function pick(){const vs=speechSynthesis.getVoices().filter(v=>/^bg/i.test(v.lang));VOICE=vs.find(v=>/google/i.test(v.name))||vs[0]||null;document.getElementById("v").textContent=VOICE?"Глас: "+VOICE.name:"Не е намерен български глас."}
+speechSynthesis.onvoiceschanged=pick;pick();
+function say(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="bg-BG";if(VOICE)u.voice=VOICE;u.rate=.95;speechSynthesis.speak(u)}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("list").innerHTML=W.map(([name,plain,vars],i)=>`<div class="w"><h2>${esc(name)}</h2>${[plain,...vars].map((t,j)=>`<div class="r"><b>${L[j]}</b><button data-t="${esc(t)}">${j===0?"обикновено: ":""}${esc(t)}</button></div>`).join("")}</div>`).join("");
+document.getElementById("list").addEventListener("click",e=>{const b=e.target.closest("button");if(b)say(b.dataset.t)});
+}
+</script>
+</body>
+</html>
