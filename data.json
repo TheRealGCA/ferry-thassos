@@ -1,24 +1,30 @@
 {
- "updated": "2026-12-22T22:56+00:00",
+ "updated": "2026-12-23T09:48+00:00",
  "ban": {
-  "keramoti": false,
+  "keramoti": true,
   "prinos": true,
   "general": false,
   "evidence": [
    {
-    "title": "Δεν εκτελούνται δρομολόγια στη γραμμή Πρίνου - Καβάλας λόγω κακοκαιρίας",
-    "source": "Kavala News",
-    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQm5qMUtUSll1cmI2VjNFUjJ1ZGtoZlZMeGVXd3VDZjNLaHVQWWdhY0x3bWFlbzR4MWZjZWxyTnlDQ09rNUxOWnZyNEZOLXAtNFdRZUdpY0lDZEp1OVpIeVdUSTE0ZWN1SVNYbFZHancxQ245UmZCUURjeUdNWmRhdzFpRDhGSmFYQXdSakMzVlBnTTkyOTNvQlF5cU9wSWh1enFNWQ?oc=5",
-    "date": "22.12.2026 09:25"
+    "title": "Καβάλα-Θάσος: Και πάλι στη γραμμή του Πρίνου τα πλοία μετά το απαγορευτικό",
+    "source": "KAVALAPOST",
+    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQU0hpZ1FHUFBEMnhlY1dVYzcxdm1UOUFsclhZekRhTEJMQmI3dU5PNWJ0QjBDZ2VGS243eU02UXNqd1l1bERLbVpNR3V3YzF0SXM3bEJjOWtaRHJIWFBrS1lhN2FOdW5DNXlVdEt2dl9lQ2hFaDEtblhBcUtoSGFuclBzZnoyR3VMaklibjcwODIxX0JRUHI3QUQxbmJoOTJPTE55eHBlRGRzTTJ3WUd0VFpIMlI5OUpl?oc=5",
+    "date": "23.12.2026 09:13"
    }
   ]
  },
  "warnings": [],
  "news": [
   {
+   "title": "Καβάλα-Θάσος: Και πάλι στη γραμμή του Πρίνου τα πλοία μετά το απαγορευτικό",
+   "source": "KAVALAPOST",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQU0hpZ1FHUFBEMnhlY1dVYzcxdm1UOUFsclhZekRhTEJMQmI3dU5PNWJ0QjBDZ2VGS243eU02UXNqd1l1bERLbVpNR3V3YzF0SXM3bEJjOWtaRHJIWFBrS1lhN2FOdW5DNXlVdEt2dl9lQ2hFaDEtblhBcUtoSGFuclBzZnoyR3VMaklibjcwODIxX0JRUHI3QUQxbmJoOTJPTE55eHBlRGRzTTJ3WUd0VFpIMlI5OUpl?oc=5",
+   "date": "23.12.2026 09:13"
+  },
+  {
    "title": "Καβάλα-Θάσος: «Φρένο» στα δρομολόγια της γραμμής του Πρίνου λόγω κακοκαιρίας",
    "source": "KAVALAPOST",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNajg5ejdLWGkzVElheFN3RXVHejNTNkVzbVF4RzM2QTFyZE9IYXplc0lsQzRtNTNBLXhvZW0zTkEzSExWOVd3dUZWLWk1eXAxR1dTRFpBeHU3endOeFJ6R2psbFJoamtXWFAycjd4NDdTdFUwN0hwU1hWMndDWDdCdmNTdHBRRElNQnI4OWhodXhoeDdERXZ3V0h2RDROMFVFRHZHaWhVeW9HX3BfR3BHN1VmeEFaN3lv?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOTXBhc2I3S2pWSlBOQ2xhSHRhdFdJdW9fRm5FSVpZVms4VkVGN3FRNFhXMnlqcWswY1B4R21ra1hOaTZBV2RDTHFOZVpUWlRBUVcxODVHYU5SR0VSOFVTZWpjVUh0bVkxYWVyQUpOZFhEZG9RdC1wNW8zbVhfb0UtbnZZaHR5TW94Q1ZpRzBoSVdsWFY5Rko0RjF6SnRXME5ka2o1czVNTHR2d2VaeDQyNlgzS09DVUk?oc=5",
    "date": "22.12.2026 09:26"
   },
   {
