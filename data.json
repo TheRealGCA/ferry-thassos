@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T09:48+00:00",
+ "updated": "2026-12-23T17:10+00:00",
  "ban": {
   "keramoti": true,
   "prinos": true,
@@ -13,13 +13,33 @@
    }
   ]
  },
- "warnings": [],
+ "warnings": [
+  {
+   "event": "Moderate Rain warning",
+   "severity": "Moderate",
+   "onset": "2026-12-23T22:00:00+00:00",
+   "expires": "2026-12-24T21:59:00+00:00",
+   "area": "East Makedonia"
+  }
+ ],
  "news": [
+  {
+   "title": "Κανονικά και πάλι τα δρομολόγια Πρίνου – Καβάλας",
+   "source": "enanews.gr",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5CdGJhZHpRTmJtSHdJVk9sRXhaejdJb09FdmtHaER6UWhsUUFLT285M2d0Vnl4UVNacVlrZGVKSUE4V003X1BUdHFlM1lmQWRaRXYtUVkwY1FnTUtPMmlqLXI1dHZnWTV3dzVieHotNjgteEt6amxqStIBeEFVX3lxTE5CdGJhZHpRTmJtSHdJVk9sRXhaejdJb09FdmtHaER6UWhsUUFLT285M2d0Vnl4UVNacVlrZGVKSUE4V003X1BUdHFlM1lmQWRaRXYtUVkwY1FnTUtPMmlqLXI1dHZnWTV3dzVieHotNjgteEt6amxqSg?oc=5",
+   "date": "23.12.2026 15:52"
+  },
   {
    "title": "Καβάλα-Θάσος: Και πάλι στη γραμμή του Πρίνου τα πλοία μετά το απαγορευτικό",
    "source": "KAVALAPOST",
    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQU0hpZ1FHUFBEMnhlY1dVYzcxdm1UOUFsclhZekRhTEJMQmI3dU5PNWJ0QjBDZ2VGS243eU02UXNqd1l1bERLbVpNR3V3YzF0SXM3bEJjOWtaRHJIWFBrS1lhN2FOdW5DNXlVdEt2dl9lQ2hFaDEtblhBcUtoSGFuclBzZnoyR3VMaklibjcwODIxX0JRUHI3QUQxbmJoOTJPTE55eHBlRGRzTTJ3WUd0VFpIMlI5OUpl?oc=5",
    "date": "23.12.2026 09:13"
+  },
+  {
+   "title": "Κανονικά εκτελούνται και πάλι τα δρομολόγια στη γραμμή Πρίνος - Καβάλα",
+   "source": "Kavala News",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRTMxSTU3c0dhTGkxS09USVlMVGg5cWd3bllvQ2lwRHVEY1BacnBNdmJUX2hoWVRNVk1CRWRKRzczamF6dVpZSTVfNnFSbldHeGxxWGdGSUtQd3dCUlpWSHZSME1ST0pXYm13blYzWGtyWHpMcHF6NG1pSW9fbU9RNmpIVm92WWJLWVc0ZmQtb240WWtqdnZHcjJB?oc=5",
+   "date": "23.12.2026 09:07"
   },
   {
    "title": "Καβάλα-Θάσος: «Φρένο» στα δρομολόγια της γραμμής του Πρίνου λόγω κακοκαιρίας",
