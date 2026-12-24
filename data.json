@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:13+00:00",
+ "updated": "2026-12-24T22:44+00:00",
  "ban": {
   "keramoti": false,
   "prinos": false,
@@ -10,7 +10,7 @@
   {
    "event": "Moderate Rain warning",
    "severity": "Moderate",
-   "onset": "2026-12-23T22:00:00+00:00",
+   "onset": "2026-12-25T00:00:00+00:00",
    "expires": "2026-12-25T05:00:00+00:00",
    "area": "East Makedonia"
   }
