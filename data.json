@@ -1,20 +1,12 @@
 {
- "updated": "2026-12-24T22:44+00:00",
+ "updated": "2026-12-25T10:14+00:00",
  "ban": {
   "keramoti": false,
   "prinos": false,
   "general": false,
   "evidence": []
  },
- "warnings": [
-  {
-   "event": "Moderate Rain warning",
-   "severity": "Moderate",
-   "onset": "2026-12-25T00:00:00+00:00",
-   "expires": "2026-12-25T05:00:00+00:00",
-   "area": "East Makedonia"
-  }
- ],
+ "warnings": [],
  "news": [
   {
    "title": "Κανονικά και πάλι τα δρομολόγια Πρίνου – Καβάλας",
@@ -25,26 +17,8 @@
   {
    "title": "Καβάλα-Θάσος: Και πάλι στη γραμμή του Πρίνου τα πλοία μετά το απαγορευτικό",
    "source": "KAVALAPOST",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQU0hpZ1FHUFBEMnhlY1dVYzcxdm1UOUFsclhZekRhTEJMQmI3dU5PNWJ0QjBDZ2VGS243eU02UXNqd1l1bERLbVpNR3V3YzF0SXM3bEJjOWtaRHJIWFBrS1lhN2FOdW5DNXlVdEt2dl9lQ2hFaDEtblhBcUtoSGFuclBzZnoyR3VMaklibjcwODIxX0JRUHI3QUQxbmJoOTJPTE55eHBlRGRzTTJ3WUd0VFpIMlI5OUpl?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVDhNcDJTOGZ4RXgyVjRqRTFONzNMVGJyalRUZi1WTnpncFlTbkJ3T1hEaHRBWjRfbnl6NC1WTW5DcW1XZ1Y2NmdBcU1mcEFVYlpRNlQwUWlScGVkMDdMR3RVX1V0UDZxNVNHd1JtWGRUT01vQXYyTUtrbzhTb3JMQkExWG1UYkJnd2p4OGN2V3pOaXhSNTJEYkdReWhVNy0tVDF1akZqeXFielp0UzR0MmtzTzJaUTA?oc=5",
    "date": "23.12.2026 09:13"
-  },
-  {
-   "title": "Κανονικά εκτελούνται και πάλι τα δρομολόγια στη γραμμή Πρίνος - Καβάλα",
-   "source": "Kavala News",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRTMxSTU3c0dhTGkxS09USVlMVGg5cWd3bllvQ2lwRHVEY1BacnBNdmJUX2hoWVRNVk1CRWRKRzczamF6dVpZSTVfNnFSbldHeGxxWGdGSUtQd3dCUlpWSHZSME1ST0pXYm13blYzWGtyWHpMcHF6NG1pSW9fbU9RNmpIVm92WWJLWVc0ZmQtb240WWtqdnZHcjJB?oc=5",
-   "date": "23.12.2026 09:07"
-  },
-  {
-   "title": "Καβάλα-Θάσος: «Φρένο» στα δρομολόγια της γραμμής του Πρίνου λόγω κακοκαιρίας",
-   "source": "KAVALAPOST",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNajg5ejdLWGkzVElheFN3RXVHejNTNkVzbVF4RzM2QTFyZE9IYXplc0lsQzRtNTNBLXhvZW0zTkEzSExWOVd3dUZWLWk1eXAxR1dTRFpBeHU3endOeFJ6R2psbFJoamtXWFAycjd4NDdTdFUwN0hwU1hWMndDWDdCdmNTdHBRRElNQnI4OWhodXhoeDdERXZ3V0h2RDROMFVFRHZHaWhVeW9HX3BfR3BHN1VmeEFaN3lv?oc=5",
-   "date": "22.12.2026 09:26"
-  },
-  {
-   "title": "Δεν εκτελούνται δρομολόγια στη γραμμή Πρίνου - Καβάλας λόγω κακοκαιρίας",
-   "source": "Kavala News",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQQm5qMUtUSll1cmI2VjNFUjJ1ZGtoZlZMeGVXd3VDZjNLaHVQWWdhY0x3bWFlbzR4MWZjZWxyTnlDQ09rNUxOWnZyNEZOLXAtNFdRZUdpY0lDZEp1OVpIeVdUSTE0ZWN1SVNYbFZHancxQ245UmZCUURjeUdNWmRhdzFpRDhGSmFYQXdSakMzVlBnTTkyOTNvQlF5cU9wSWh1enFNWQ?oc=5",
-   "date": "22.12.2026 09:25"
   }
  ],
  "times": {
