@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T09:43+00:00",
+ "updated": "2026-12-26T16:15+00:00",
  "ban": {
   "keramoti": false,
   "prinos": false,
@@ -7,14 +7,7 @@
   "evidence": []
  },
  "warnings": [],
- "news": [
-  {
-   "title": "Κανονικά και πάλι τα δρομολόγια Πρίνου – Καβάλας",
-   "source": "enanews.gr",
-   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5CdGJhZHpRTmJtSHdJVk9sRXhaejdJb09FdmtHaER6UWhsUUFLT285M2d0Vnl4UVNacVlrZGVKSUE4V003X1BUdHFlM1lmQWRaRXYtUVkwY1FnTUtPMmlqLXI1dHZnWTV3dzVieHotNjgteEt6amxqStIBeEFVX3lxTE5CdGJhZHpRTmJtSHdJVk9sRXhaejdJb09FdmtHaER6UWhsUUFLT285M2d0Vnl4UVNacVlrZGVKSUE4V003X1BUdHFlM1lmQWRaRXYtUVkwY1FnTUtPMmlqLXI1dHZnWTV3dzVieHotNjgteEt6amxqSg?oc=5",
-   "date": "23.12.2026 15:52"
-  }
- ],
+ "news": [],
  "times": {
   "k": {
    "isl": [
